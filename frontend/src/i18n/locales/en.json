@@ -128,63 +128,66 @@
       "kicker": "In the news",
       "title": "Surplus and shortage in one country",
       "sub": "Some crops grow so much that prices crash; others are imported. Putting land in the right crop eases both.",
-      "legend": "📉 red = more than needed · 📦 green = shortage, imported · tap a card to open the news",
       "items": [
         {
           "text": "Potato output about 11.5 million t; demand about 9 million t",
           "source": "The Daily Star",
           "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "potato"
         },
         {
           "text": "Bogura planted potato on 5,375 ha above its target",
           "source": "Dhaka Tribune",
           "url": "https://www.dhakatribune.com/bangladesh/nation/407445/bogra-farmers-suffer-losses-as-potato-prices-fall",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "potato"
         },
         {
           "text": "Brinjal sold at Tk 3 a kg in the field at peak season",
           "source": "The Daily Star",
           "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "brinjal"
         },
         {
           "text": "Late cauliflower and cabbage sold below cost",
           "source": "The Financial Express",
           "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401",
-          "kind": "surplus"
-        },
-        {
-          "text": "About 0.22 million t of old potato still in Rangpur cold stores",
-          "source": "The Financial Express",
-          "url": "https://thefinancialexpress.com.bd/trade/higher-production-costs-falling-prices-put-growers-in-trouble",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "cauliflower"
         },
         {
           "text": "Wheat demand about 7 million t; local crop about 1 million t",
           "source": "The Business Standard",
           "url": "https://www.tbsnews.net/bangladesh/falling-global-prices-policy-gaps-push-wheat-imports-far-beyond-demand-1353791",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "wheat"
         },
         {
           "text": "Pulse demand 2.5 million t; output under 1 million t",
           "source": "Dhaka Tribune",
           "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "lentil"
         },
         {
           "text": "About 1.5 million t of maize imported a year for feed",
           "source": "The Daily Star",
           "url": "https://online-d11.thedailystar.net/business/economy/news/bangladeshs-corn-imports-shift-away-india-brazil-us-4151086",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "maize"
         },
         {
           "text": "Garlic is imported every year to fill the gap",
           "source": "Daily Sun",
           "url": "https://www.daily-sun.com/post/734541",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "garlic"
         }
-      ]
+      ],
+      "surplusTitle": "More than needed: prices fall",
+      "shortageTitle": "Shortage: imported"
     },
     "roles": {
       "kicker": "Three roles",
@@ -883,5 +886,114 @@
     "example": "In Shibganj, potato is planted at about 143% of demand. The app finds that moving about 6.9 bigha to maize brings potato near demand, and maize still has room. The officer can send this advice to the 14 potato farmers in one click.",
     "ctaTitle": "Try it yourself",
     "ctaLead": "No password needed. The demo buttons open everything."
+  },
+  "tm": {
+    "kicker": "Time machine",
+    "title": "2024-25: how the potato price fell",
+    "lead": "A year earlier potato prices hit a record, so next season everyone planted more and prices fell below cost. Follow the real events month by month, and see where ShufolaPoth would have raised the alarm.",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Step {{n}} of {{total}}",
+    "real": "What happened (real news)",
+    "ifTitle": "With ShufolaPoth",
+    "ifNote": "Worked out with ShufolaPoth's rules, from the real figures above.",
+    "events": [
+      {
+        "when": "Oct–Nov 2024",
+        "title": "Retail price at a record high",
+        "stat": "Tk 75–85 / kg",
+        "text": "Potato hit its highest price ever. Farmers expected the same next season.",
+        "source": "The Financial Express",
+        "url": "https://thefinancialexpress.com.bd/trade/potato-yield-at-all-time-high-price-at-decade-low-in-fy25",
+        "ratio": 0.7,
+        "if": "Plans start coming in. The meter is green: planted land is still below demand."
+      },
+      {
+        "when": "Dec 2024",
+        "title": "Potato on record land",
+        "stat": "521,000 ha (+14%)",
+        "text": "Area jumped 14% from 457,000 ha the year before, to a record.",
+        "source": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/news/potato-growers-risk-huge-losses-prices-dip-3799496",
+        "ratio": 1.29,
+        "if": "The meter would turn red once about 446,000 ha were planted: a warning before the last ~75,000 ha went in. Officers could have advised maize, mustard or pulses right then."
+      },
+      {
+        "when": "Feb 2025",
+        "title": "Early harvest, prices start falling",
+        "stat": "Tk 40 / kg in Dhaka",
+        "text": "As early potatoes reached the market, prices began to drop and farmers feared worse.",
+        "source": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/1040696",
+        "ratio": 1.29,
+        "if": "Farmers who followed the warning had less potato, so they lost less in this fall."
+      },
+      {
+        "when": "Mar 2025",
+        "title": "Field price below cost",
+        "stat": "Sold Tk 12–14, cost Tk 20–22",
+        "text": "In Lalmonirhat and Gopalganj farmers sold at a loss of around Tk 8 a kg.",
+        "source": "The Financial Express",
+        "url": "https://today.thefinancialexpress.com.bd/print/potato-price-slump-brings-farmers-to-their-knees-1741196321",
+        "ratio": 1.29,
+        "if": "The season's plans would show where crowding was worst, so storage and public buying could be planned early."
+      },
+      {
+        "when": "May 2025",
+        "title": "Tk 5 a kg in Bogura",
+        "stat": "Tk 5–5.5, cost Tk 14",
+        "text": "Some varieties sold at about a third of their production cost in Bogura's markets.",
+        "source": "The Financial Express",
+        "url": "https://today.thefinancialexpress.com.bd/print/bogura-farmers-take-a-hit-as-potato-price-drops-55pc-1748199770",
+        "ratio": 1.29,
+        "if": "Bogura's upazilas would have been red on the admin map long before."
+      },
+      {
+        "when": "Sep 2025",
+        "title": "Losses even after cold storage",
+        "stat": "Tk 12–13, cost+storage Tk 23–24",
+        "text": "Storage did not save the cost. A record 11.5 million t was grown against demand of about 9 million t.",
+        "source": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/1236486",
+        "ratio": 1.29,
+        "if": "Next season ShufolaPoth does the same again: shows crowding before sowing."
+      }
+    ],
+    "chartTitle": "Price vs cost in the field (Tk/kg)",
+    "price": "Price farmers got",
+    "cost": "Cost of growing",
+    "chart": [
+      {
+        "label": "Mar 2025",
+        "price": 13,
+        "cost": 21
+      },
+      {
+        "label": "May 2025 (Bogura)",
+        "price": 5.25,
+        "cost": 14
+      },
+      {
+        "label": "Sep 2025 (with storage)",
+        "price": 12.5,
+        "cost": 23.5
+      }
+    ],
+    "chartNote": "Each value is the middle of the range in the news. Sources: the news above.",
+    "simTitle": "Try it: what if some land had moved",
+    "simLead": "Drag the slider to see where national potato supply would land if, after the warning, some land had gone to other crops.",
+    "simLabel": "Land moved from potato to other crops",
+    "thousandHa": "thousand ha",
+    "production": "Potato output",
+    "ofDemand": "{{pct}}% of demand",
+    "freed": "would go to shortage crops (maize, mustard, pulses)",
+    "crore": "crore t",
+    "simHint1": "0 = what really happened",
+    "simHint2": "about 64 = same land as the year before",
+    "simHint3": "about 116 = equal to demand",
+    "simNote": "Simple model: same average yield per hectare; it does not work out what the price would have been. Output 11.57 million t, land 521,000 ha, demand 9 million t: all from the sources above.",
+    "demandSource": "Demand source",
+    "ctaTitle": "Now try it with your own crop",
+    "cta": "Check my crop's risk"
   }
 }

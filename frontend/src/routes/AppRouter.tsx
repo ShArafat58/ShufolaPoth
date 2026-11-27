@@ -3,6 +3,7 @@ import FarmerForm from "../pages/farmer/FarmerForm";
 import FarmerResult from "../pages/farmer/FarmerResult";
 import Guide from "../pages/public/Guide";
 import Landing from "../pages/public/Landing";
+import TimeMachine from "../pages/public/TimeMachine";
 import NotFound from "../pages/public/NotFound";
 import Farmers from "../pages/officer/Farmers";
 import OfficerAuth from "../pages/officer/OfficerAuth";
@@ -13,7 +14,6 @@ import Demand from "../pages/admin/Demand";
 import Officers from "../pages/admin/Officers";
 import Advice from "../pages/officer/Advice";
 import Survey from "../pages/officer/Survey";
-import Placeholder from "../pages/public/Placeholder";
 import UiPreview from "../pages/public/UiPreview";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -34,7 +34,7 @@ export default function AppRouter() {
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/officers" element={<ProtectedRoute role="admin"><Officers /></ProtectedRoute>} />
       <Route path="/admin/demand" element={<ProtectedRoute role="admin"><Demand /></ProtectedRoute>} />
-      <Route path="/time-machine" element={<Placeholder image="landing" />} />
+      <Route path="/time-machine" element={<TimeMachine />} />
       {import.meta.env.DEV && <Route path="/ui-preview" element={<UiPreview />} />}
       <Route path="*" element={<NotFound />} />
     </Routes>

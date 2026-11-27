@@ -32,13 +32,10 @@ export default function RolesStrip() {
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <ul className="flex flex-col gap-2 text-white/90">
-                    {r.can.slice(0, 3).map((c) => (
+                    {r.can.slice(0, 4).map((c) => (
                       <li key={c} className="flex gap-2"><span className="text-gold-300">✓</span>{c}</li>
                     ))}
                   </ul>
-                  <Link to={r.to} className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white px-4 font-bold text-leaf-800 transition hover:bg-gold-300">
-                    {r.cta} →
-                  </Link>
                 </div>
               </motion.div>
             </Reveal>

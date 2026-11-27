@@ -128,63 +128,66 @@
       "kicker": "খবরের পাতায়",
       "title": "একই দেশে বাড়তি আর ঘাটতি",
       "sub": "কিছু ফসল এত বেশি হয় যে দাম পড়ে যায়, আবার কিছু ফসল বিদেশ থেকে আনতে হয়। ঠিক ফসলে জমি গেলে দুটোই কমে।",
-      "legend": "📉 লাল = দরকারের চেয়ে বেশি · 📦 সবুজ = ঘাটতি, আমদানি হয় · ঘরে চাপ দিলে মূল খবর খুলবে",
       "items": [
         {
           "text": "আলু হয়েছে প্রায় ১.১৫ কোটি টন, চাহিদা ৯০ লাখ টন",
           "source": "The Daily Star",
           "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "potato"
         },
         {
           "text": "বগুড়ায় লক্ষ্যের চেয়ে ৫,৩৭৫ হেক্টর বেশি জমিতে আলু",
           "source": "Dhaka Tribune",
           "url": "https://www.dhakatribune.com/bangladesh/nation/407445/bogra-farmers-suffer-losses-as-potato-prices-fall",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "potato"
         },
         {
           "text": "ভরা মৌসুমে মাঠে বেগুন কেজিপ্রতি ৩ টাকায়",
           "source": "The Daily Star",
           "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "brinjal"
         },
         {
           "text": "নাবি ফুলকপি-বাঁধাকপি খরচের চেয়েও কম দামে বিক্রি",
           "source": "The Financial Express",
           "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401",
-          "kind": "surplus"
-        },
-        {
-          "text": "রংপুরের হিমাগারে আগের মৌসুমের প্রায় ২.২ লাখ টন আলু",
-          "source": "The Financial Express",
-          "url": "https://thefinancialexpress.com.bd/trade/higher-production-costs-falling-prices-put-growers-in-trouble",
-          "kind": "surplus"
+          "kind": "surplus",
+          "crop": "cauliflower"
         },
         {
           "text": "গমের চাহিদা প্রায় ৭০ লাখ টন, দেশে হয় ১০ লাখ টন",
           "source": "The Business Standard",
           "url": "https://www.tbsnews.net/bangladesh/falling-global-prices-policy-gaps-push-wheat-imports-far-beyond-demand-1353791",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "wheat"
         },
         {
           "text": "ডালের চাহিদা ২৫ লাখ টন, উৎপাদন ১০ লাখ টনেরও কম",
           "source": "Dhaka Tribune",
           "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "lentil"
         },
         {
           "text": "পশুখাদ্যের জন্য বছরে প্রায় ১৫ লাখ টন ভুট্টা আমদানি",
           "source": "The Daily Star",
           "url": "https://online-d11.thedailystar.net/business/economy/news/bangladeshs-corn-imports-shift-away-india-brazil-us-4151086",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "maize"
         },
         {
           "text": "রসুনের ঘাটতি মেটাতে প্রতি বছর আমদানি",
           "source": "Daily Sun",
           "url": "https://www.daily-sun.com/post/734541",
-          "kind": "shortage"
+          "kind": "shortage",
+          "crop": "garlic"
         }
-      ]
+      ],
+      "surplusTitle": "দরকারের চেয়ে বেশি: দাম পড়ে",
+      "shortageTitle": "ঘাটতি: বিদেশ থেকে আনতে হয়"
     },
     "roles": {
       "kicker": "তিন চরিত্র",
@@ -883,5 +886,114 @@
     "example": "শিবগঞ্জে আলু চাহিদার প্রায় ১৪৩% লাগানো হচ্ছে। অ্যাপ হিসাব করে প্রায় ৬.৯ বিঘা ভুট্টায় সরালে আলু চাহিদার কাছাকাছি নামে, আর ভুট্টায় এখনো জায়গা আছে। কর্মকর্তা এক ক্লিকে আলুচাষি ১৪ জনকে এই পরামর্শ পাঠাতে পারেন।",
     "ctaTitle": "নিজে চালিয়ে দেখুন",
     "ctaLead": "কোনো পাসওয়ার্ড লাগবে না। ডেমো বাটনেই সব খুলে যাবে।"
+  },
+  "tm": {
+    "kicker": "টাইম মেশিন",
+    "title": "২০২৪-২৫: আলুর দাম যেভাবে পড়ল",
+    "lead": "এক বছর আগে আলুর দাম রেকর্ড ছুঁয়েছিল। তাই পরের মৌসুমে সবাই বেশি আলু লাগালেন, আর দাম খরচের নিচে নেমে গেল। নিচে আসল ঘটনা মাস ধরে দেখুন, পাশে দেখুন সুফলাপথ থাকলে কোথায় সতর্কবার্তা আসত।",
+    "play": "চালান",
+    "pause": "থামান",
+    "step": "ধাপ {{n}} / {{total}}",
+    "real": "যা ঘটেছিল (আসল খবর)",
+    "ifTitle": "সুফলাপথ থাকলে",
+    "ifNote": "হিসাব: সুফলাপথের নিয়মে, ওপরের আসল সংখ্যা দিয়ে।",
+    "events": [
+      {
+        "when": "অক্টোবর–নভেম্বর ২০২৪",
+        "title": "খুচরা দাম রেকর্ড উচ্চতায়",
+        "stat": "৳৭৫–৮৫ / কেজি",
+        "text": "বাজারে আলুর দাম সর্বকালের সর্বোচ্চ। কৃষকরা ভাবলেন, এবারও এমন দাম থাকবে।",
+        "source": "The Financial Express",
+        "url": "https://thefinancialexpress.com.bd/trade/potato-yield-at-all-time-high-price-at-decade-low-in-fy25",
+        "ratio": 0.7,
+        "if": "পরিকল্পনা আসা শুরু। মিটার সবুজ, কারণ এখনো লাগানো জমি চাহিদার কম।"
+      },
+      {
+        "when": "ডিসেম্বর ২০২৪",
+        "title": "রেকর্ড জমিতে আলু",
+        "stat": "৫.২১ লাখ হেক্টর (+১৪%)",
+        "text": "আগের বছরের ৪.৫৭ লাখ হেক্টর থেকে চাষ এক লাফে ১৪% বেড়ে রেকর্ড ছুঁল।",
+        "source": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/news/potato-growers-risk-huge-losses-prices-dip-3799496",
+        "ratio": 1.29,
+        "if": "লাগানো জমি প্রায় ৪.৪৬ লাখ হেক্টর ছাড়াতেই মিটার লাল হয়ে যেত, অর্থাৎ শেষ প্রায় ৭৫ হাজার হেক্টর লাগানোর আগেই সতর্কবার্তা। কর্মকর্তারা তখনই ভুট্টা, সরিষা বা ডালের পরামর্শ পাঠাতে পারতেন।"
+      },
+      {
+        "when": "ফেব্রুয়ারি ২০২৫",
+        "title": "আগাম আলু উঠতেই দাম কমা শুরু",
+        "stat": "ঢাকায় ৳৪০ / কেজি",
+        "text": "আগাম জাতের আলু বাজারে আসতেই দাম পড়তে শুরু করল। কৃষকরা আরো দাম পড়ার ভয় পাচ্ছিলেন।",
+        "source": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/1040696",
+        "ratio": 1.29,
+        "if": "যাঁরা সতর্কবার্তা মেনে জমি বদলেছিলেন, তাঁদের আলু কম, তাই এই পতনে ক্ষতিও কম।"
+      },
+      {
+        "when": "মার্চ ২০২৫",
+        "title": "মাঠে দাম খরচের নিচে",
+        "stat": "৳১২–১৪ বিক্রি, খরচ ৳২০–২২",
+        "text": "লালমনিরহাট আর গোপালগঞ্জে কৃষক কেজিতে ৮ টাকার মতো লোকসানে আলু বেচছিলেন।",
+        "source": "The Financial Express",
+        "url": "https://today.thefinancialexpress.com.bd/print/potato-price-slump-brings-farmers-to-their-knees-1741196321",
+        "ratio": 1.29,
+        "if": "আগের মৌসুমের পরিকল্পনা থেকে দেখা যেত কোন এলাকায় সবচেয়ে বেশি ভিড়, সেখানে হিমাগার আর সরকারি ক্রয় আগে থেকে সাজানো যেত।"
+      },
+      {
+        "when": "মে ২০২৫",
+        "title": "বগুড়ায় কেজি ৫ টাকা",
+        "stat": "৳৫–৫.৫, খরচ ৳১৪",
+        "text": "বগুড়ার হাটে কিছু জাতের আলু উৎপাদন খরচের তিন ভাগের এক ভাগ দামে বিক্রি হয়।",
+        "source": "The Financial Express",
+        "url": "https://today.thefinancialexpress.com.bd/print/bogura-farmers-take-a-hit-as-potato-price-drops-55pc-1748199770",
+        "ratio": 1.29,
+        "if": "বগুড়ার উপজেলাগুলো অ্যাডমিনের মানচিত্রে লাল থাকত অনেক আগেই।"
+      },
+      {
+        "when": "সেপ্টেম্বর ২০২৫",
+        "title": "হিমাগারেও লোকসান",
+        "stat": "৳১২–১৩, খরচ+হিমাগার ৳২৩–২৪",
+        "text": "হিমাগারে রেখেও খরচ ওঠেনি। রেকর্ড ১.১৫ কোটি টন উৎপাদন, চাহিদা প্রায় ৯০ লাখ টন।",
+        "source": "The Business Standard",
+        "url": "https://www.tbsnews.net/node/1236486",
+        "ratio": 1.29,
+        "if": "পরের মৌসুমে সুফলাপথ আবার একই কাজ করত: বোনার আগেই দেখাত কোথায় ভিড় হচ্ছে।"
+      }
+    ],
+    "chartTitle": "দাম বনাম খরচ (মাঠে, টাকা/কেজি)",
+    "price": "কৃষক যে দামে বেচলেন",
+    "cost": "উৎপাদন খরচ",
+    "chart": [
+      {
+        "label": "মার্চ ২০২৫",
+        "price": 13,
+        "cost": 21
+      },
+      {
+        "label": "মে ২০২৫ (বগুড়া)",
+        "price": 5.25,
+        "cost": 14
+      },
+      {
+        "label": "সেপ্টেম্বর ২০২৫ (হিমাগারসহ)",
+        "price": 12.5,
+        "cost": 23.5
+      }
+    ],
+    "chartNote": "প্রতিটি দাম আর খরচ খবরে দেওয়া পরিসরের মাঝামাঝি। সূত্র: ওপরের খবরগুলো।",
+    "simTitle": "নিজে চালিয়ে দেখুন: কত জমি সরালে কী হতো",
+    "simLead": "স্লাইডার টেনে দেখুন, সতর্কবার্তা পেয়ে কিছু জমি আলু থেকে অন্য ফসলে গেলে দেশের আলুর জোগান কোথায় দাঁড়াত।",
+    "simLabel": "আলু থেকে অন্য ফসলে সরানো জমি",
+    "thousandHa": "হাজার হেক্টর",
+    "production": "আলুর উৎপাদন",
+    "ofDemand": "চাহিদার {{pct}}%",
+    "freed": "ঘাটতির ফসলে (ভুট্টা, সরিষা, ডাল) যেত",
+    "crore": "কোটি টন",
+    "simHint1": "০ = যা আসলে হয়েছিল",
+    "simHint2": "প্রায় ৬৪ = আগের বছরের সমান জমি",
+    "simHint3": "প্রায় ১১৬ = চাহিদার সমান",
+    "simNote": "সরল হিসাব: প্রতি হেক্টরে গড় ফলন একই ধরা হয়েছে, দাম কত হতো সেটা এখানে হিসাব করা হয়নি। উৎপাদন ১.১৫৭ কোটি টন, জমি ৫.২১ লাখ হেক্টর, চাহিদা ৯০ লাখ টন: সব সংখ্যা ওপরের সূত্র থেকে।",
+    "demandSource": "চাহিদার সূত্র",
+    "ctaTitle": "এবার নিজের ফসল দিয়ে দেখুন",
+    "cta": "আমার ফসলের ঝুঁকি দেখি"
   }
 }
