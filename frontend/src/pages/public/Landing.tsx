@@ -19,7 +19,7 @@ export default function Landing() {
       <div className="absolute right-4 top-4">
         <LanguageSwitcher />
       </div>
-      <img src="/logo.svg" alt="" className="h-20 w-20" />
+      <img src="/logo.png" alt="" className="h-20 w-20" />
       <h1 className="text-5xl md:text-7xl">{t("app.name")}</h1>
       <p className="text-xl text-gold-300 md:text-2xl">{t("app.tagline")}</p>
       <span role="status" className={`rounded-full px-4 py-2 text-sm ${badge}`}>
