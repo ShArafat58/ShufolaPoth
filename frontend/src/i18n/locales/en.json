@@ -231,7 +231,8 @@
     "demoNote": "Demand figures in demo areas are examples.",
     "countryTitle": "What the national market says",
     "source": "Source: {{source}}",
-    "firstFarmer": "You are the first farmer from your upazila this season. As more farmers join, the local picture gets sharper."
+    "firstFarmer": "You are the first farmer from your upazila this season. As more farmers join, the local picture gets sharper.",
+    "demoArea": "Demo upazila: local farmers and demand are examples; national market data is real"
   },
   "riskShort": {
     "low": "Low risk",

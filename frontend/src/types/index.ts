@@ -81,6 +81,7 @@ export type FarmerSummary = {
   crowd: CropCrowd | null;
   upazila_crops: CropCrowd[];
   alternatives: CropCrowd[];
+  demo_area: boolean;
   advisories: Advisory[];
 };
 

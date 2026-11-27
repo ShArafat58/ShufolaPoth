@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
+from apps.crops.models import DemandBaseline
 from apps.crops.seasons import current_season, season_year
 from apps.planning.advice import farmer_advice
 from apps.planning.engine.crowd import alternatives, upazila_crowd
@@ -121,6 +122,8 @@ def _summary(farmer, plan) -> dict:
                 key=lambda c: -(c["ratio"] if c["ratio"] is not None else c["share"]),
             ),
             "alternatives": [a.to_dict() for a in alts],
+            # Demo upazilas use example farmers and demand figures; the page says so.
+            "demo_area": DemandBaseline.objects.filter(upazila_id=farmer.upazila_id).exists(),
             "advisories": advisories,
         }
     )

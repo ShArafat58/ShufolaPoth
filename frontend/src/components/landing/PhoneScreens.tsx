@@ -2,6 +2,17 @@ import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { localDigits } from "../../utils/banglaDigits";
 import CropIcon from "../ui/CropIcon";
+import { useAnimatedNumber } from "../../hooks/useAnimatedNumber";
+
+/** Needle for the phone mockup gauge; the SVG rotate keeps the pivot on the hub. */
+function NeedleLine() {
+  const angle = useAnimatedNumber(62, -80, 1.6);
+  return (
+    <g transform={`rotate(${angle} 100 100)`}>
+      <line x1="100" y1="100" x2="100" y2="35" stroke="#0F2E1D" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  );
+}
 
 /** Small animated "app screen" for each solution step (illustration, not live data). */
 export default function PhoneScreen({ step }: { step: number }) {
@@ -56,14 +67,7 @@ export default function PhoneScreen({ step }: { step: number }) {
             <path d="M20 100 A80 80 0 0 1 73 25" stroke="#16A34A" strokeWidth="16" fill="none" />
             <path d="M73 25 A80 80 0 0 1 127 25" stroke="#CA8A04" strokeWidth="16" fill="none" />
             <path d="M127 25 A80 80 0 0 1 180 100" stroke="#DC2626" strokeWidth="16" fill="none" />
-            <motion.line
-              x1="100" y1="100" x2="100" y2="35"
-              stroke="#0F2E1D" strokeWidth="5" strokeLinecap="round"
-              style={{ transformBox: "view-box", transformOrigin: "100px 100px" }}
-              initial={{ rotate: -80 }}
-              animate={{ rotate: 62 }}
-              transition={{ duration: 1.6, ease: "easeOut" }}
-            />
+            <NeedleLine />
             <circle cx="100" cy="100" r="8" fill="#0F2E1D" />
           </svg>
           <p className="flex items-center gap-2 text-lg font-bold"><CropIcon code="potato" size={30} /> {t("landing.phone.potato")}</p>

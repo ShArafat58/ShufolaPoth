@@ -131,6 +131,11 @@ function ResultBody({
             <h2 className="text-2xl text-leaf-900">{t("farmerResult.meterTitle")}</h2>
             <CrowdGauge ratio={crowd?.ratio ?? null} risk={crowd?.risk ?? "unknown"} label={t(`risk.${crowd?.risk ?? "unknown"}`)} />
             <p className="text-lg font-semibold text-slate-800">{basisText}</p>
+            {data.demo_area && (
+              <p className="rounded-full border border-gold-300 bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-700">
+                🧪 {t("farmerResult.demoArea")}
+              </p>
+            )}
             {crowd && crowd.farmers > 0 && (
               <p className="text-sm text-slate-600">
                 {t("farmerResult.farmersCount", { n: n(crowd.farmers), bigha: n(crowd.planned_bigha), crop: planCrop })}

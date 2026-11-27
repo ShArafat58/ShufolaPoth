@@ -3,6 +3,7 @@
 Usage:
     python manage.py seed            # geo + crops + demo users/farmers
     python manage.py seed --no-demo  # only geo + crops
+    python manage.py seed --reset-demo  # also delete test plans sent to the demo upazilas
 
 Geo data: github.com/nuhil/bangladesh-geocode (MIT licence).
 Demo farmers, plans and demand are generated, not real survey data.
@@ -72,11 +73,18 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--no-demo", action="store_true", help="Skip demo users and farmers.")
+        parser.add_argument(
+            "--reset-demo", action="store_true", help="Delete non-demo farmers in the demo upazilas (test entries)."
+        )
 
     @transaction.atomic
     def handle(self, *args, **options):
         self.seed_geo()
         self.seed_crops()
+        if options["reset_demo"]:
+            demo_upazilas = DemandBaseline.objects.values_list("upazila_id", flat=True).distinct()
+            removed, _ = Farmer.objects.filter(upazila_id__in=demo_upazilas, is_demo=False).delete()
+            self.stdout.write(f"Reset demo: removed {removed} test rows from the demo upazilas.")
         if not options["no_demo"]:
             self.seed_demo()
         self.stdout.write(self.style.SUCCESS("Seed finished."))

@@ -90,3 +90,12 @@ class AdviceTests(TestCase):
         self.assertEqual(bn["source"], "rules")
         self.assertIn("২.৫ বিঘায় ভুট্টা", bn["text"])
         self.assertIn("150%", en["text"])
+
+
+class NumberGuardTests(TestCase):
+    def test_made_up_numbers_are_caught(self):
+        from apps.planning.advice import has_only_known_numbers
+
+        facts = {"area_bigha": 5.0, "suggest_move_bigha": 2.5, "national_market": "প্রায় ৯০ লাখ টন"}
+        self.assertTrue(has_only_known_numbers("৫ বিঘার মধ্যে ২.৫ বিঘায়, চাহিদা ৯০ লাখ টন", facts))
+        self.assertFalse(has_only_known_numbers("দাম ৩৫ টাকা হবে", facts))

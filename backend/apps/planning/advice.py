@@ -1,4 +1,7 @@
 """Personal advice for one farmer: the facts for the AI, and a rule-based text if every AI provider is down."""
+import json
+import re
+
 from apps.ai.prompts import farmer_advice_messages
 from apps.ai.router import AIUnavailable, generate
 
@@ -8,6 +11,18 @@ RISK_WORD = {
 }
 MOVE_SHARE = {"high": 0.5, "mid": 0.3, "low": 0.0}
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+TO_LATIN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def numbers_in(text: str) -> set[str]:
+    return {n.rstrip("0").rstrip(".") if "." in n else n for n in NUMBER.findall(text.translate(TO_LATIN))}
+
+
+def has_only_known_numbers(answer: str, facts: dict) -> bool:
+    """Guard against made-up figures: every number in the answer must come from the facts."""
+    allowed = numbers_in(json.dumps(facts, ensure_ascii=False)) | {"1", "2", "3", "4"}
+    return numbers_in(answer) <= allowed
 
 
 def _num(value: float, lang: str) -> str:
@@ -31,8 +46,8 @@ def build_facts(summary: dict, lang: str) -> dict:
         "crop": plan["crop_name_bn"] if bn else plan["crop_name_en"],
         "area_bigha": area,
         "season": plan["season"],
-        "land_type": plan["land_type"] or "unknown",
-        "has_irrigation": plan["has_irrigation"],
+        "land_type": plan["land_type"] or "not given",
+        "has_irrigation": "not given" if plan["has_irrigation"] is None else plan["has_irrigation"],
         "risk": risk,
         "basis": crowd.get("basis", "national"),
         "local_percent_of_demand": round(crowd["ratio"] * 100) if crowd.get("ratio") else None,
@@ -86,9 +101,9 @@ def farmer_advice(summary: dict, lang: str) -> dict:
     lang = "en" if lang == "en" else "bn"
     facts = build_facts(summary, lang)
     try:
-        result = generate(farmer_advice_messages(facts, lang), temperature=0.5, max_tokens=1400)
+        result = generate(farmer_advice_messages(facts, lang), temperature=0.3, max_tokens=1400)
         text = result.text.strip().replace("**", "")
-        if len(text) > 40:
+        if len(text) > 40 and has_only_known_numbers(text, facts):
             return {"text": text, "source": "ai", "provider": result.provider, "lang": lang}
     except AIUnavailable:
         pass
