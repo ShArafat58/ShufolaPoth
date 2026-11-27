@@ -1,0 +1,10 @@
+{
+  "app": { "name": "ShufolaPoth", "tagline": "Know before you sow" },
+  "lang": { "switch": "বাংলা", "label": "Change language" },
+  "status": {
+    "loading": "Connecting to server…",
+    "ok": "Server is running ✓",
+    "error": "Cannot reach the server"
+  },
+  "notFound": { "title": "Page not found", "back": "Back to home" }
+}
