@@ -30,7 +30,17 @@ export type CropCrowd = {
   farmers: number;
   room_bigha: number | null;
   risk: Risk;
-  basis: "demand" | "share" | "none";
+  basis: "demand" | "share" | "national";
+  national: NationalSignal;
+};
+
+/** Country-level market signal for one crop, with its news or data source. */
+export type NationalSignal = {
+  risk: Risk;
+  reason_bn: string;
+  reason_en: string;
+  source: string;
+  url: string;
 };
 
 export type Advisory = {

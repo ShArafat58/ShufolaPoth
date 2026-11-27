@@ -1,12 +1,19 @@
 """Crowd meter: is a crop planned beyond what the upazila needs this season?
 
-Two ways to judge, best first:
-1. demand  - planned harvest (area x yield) compared with the upazila's demand baseline.
-2. share   - no demand data: the crop's share of all planned area in the upazila.
-If neither is possible (too few plans), the risk is "unknown".
+Three ways to judge, best first. There is always a result:
+1. demand   - planned harvest (area x yield) compared with the upazila's demand baseline.
+2. share    - no demand data, 5+ plans: the crop's share of all planned area in the upazila,
+              never lower than the country-level signal.
+3. national - too few plans: the country-level market signal (production vs demand, last prices),
+              from data/seed/national_signal.json, with a source link.
 """
+import json
 from dataclasses import asdict, dataclass
 from decimal import Decimal
+from functools import lru_cache
+from pathlib import Path
+
+from django.conf import settings
 
 from django.db.models import Count, Sum
 
@@ -20,6 +27,25 @@ RATIO_MID_MAX = 1.10   # 90-110%: watch
 SHARE_MID_MIN = 0.25
 SHARE_HIGH_MIN = 0.40
 MIN_PLANS_FOR_SHARE = 5
+RISK_ORDER = {"low": 0, "unknown": 1, "mid": 2, "high": 3}
+
+SIGNAL_FILE = Path(settings.BASE_DIR) / "data" / "seed" / "national_signal.json"
+
+
+@lru_cache(maxsize=1)
+def national_signals() -> dict[str, dict]:
+    """Country-level signal per crop code. Missing file or crop -> treated as "mid"."""
+    try:
+        return json.loads(SIGNAL_FILE.read_text(encoding="utf-8"))["crops"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def national_for(code: str) -> dict:
+    signal = national_signals().get(code)
+    if not signal:
+        return {"risk": "mid", "reason_bn": "", "reason_en": "", "source": "", "url": ""}
+    return {k: signal.get(k, "") for k in ("risk", "reason_bn", "reason_en", "source", "url")}
 
 
 @dataclass
@@ -35,8 +61,9 @@ class CropCrowd:
     share: float
     farmers: int
     room_bigha: float | None  # how many more bigha the upazila can still absorb (demand basis only)
-    risk: str   # low | mid | high | unknown
-    basis: str  # demand | share | none
+    risk: str   # low | mid | high
+    basis: str  # demand | share | national
+    national: dict  # country-level signal: risk, reason_bn, reason_en, source, url
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -88,9 +115,12 @@ def upazila_crowd(upazila_id: int, season: str, year: int) -> dict[str, CropCrow
             risk, basis = risk_from_ratio(ratio), "demand"
             room = max(0.0, float((demand_t - tonnes) / crop.yield_ton_per_bigha))
         elif total_plans >= MIN_PLANS_FOR_SHARE:
-            ratio, risk, basis = None, risk_from_share(share), "share"
+            local = risk_from_share(share)
+            country = national_for(crop.code)["risk"]
+            risk = max(local, country, key=RISK_ORDER.__getitem__)
+            ratio, basis = None, "share"
         else:
-            ratio, risk, basis = None, "unknown", "none"
+            ratio, risk, basis = None, national_for(crop.code)["risk"], "national"
 
         result[crop.code] = CropCrowd(
             crop_code=crop.code,
@@ -106,11 +136,9 @@ def upazila_crowd(upazila_id: int, season: str, year: int) -> dict[str, CropCrow
             room_bigha=round(room, 1) if room is not None else None,
             risk=risk,
             basis=basis,
+            national=national_for(crop.code),
         )
     return result
-
-
-RISK_ORDER = {"low": 0, "unknown": 1, "mid": 2, "high": 3}
 
 
 def alternatives(

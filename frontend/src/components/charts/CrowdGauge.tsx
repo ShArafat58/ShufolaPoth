@@ -30,7 +30,7 @@ export default function CrowdGauge({ ratio, risk, label }: CrowdGaugeProps) {
         ) : (
           <>
             <motion.g
-              style={{ originX: "100px", originY: "100px" }}
+              style={{ transformBox: "view-box", transformOrigin: "100px 100px" }}
               initial={{ rotate: reduce ? angle : -90 }}
               animate={{ rotate: angle }}
               transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}

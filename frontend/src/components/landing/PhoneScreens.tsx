@@ -59,7 +59,7 @@ export default function PhoneScreen({ step }: { step: number }) {
             <motion.line
               x1="100" y1="100" x2="100" y2="35"
               stroke="#0F2E1D" strokeWidth="5" strokeLinecap="round"
-              style={{ originX: "100px", originY: "100px" }}
+              style={{ transformBox: "view-box", transformOrigin: "100px 100px" }}
               initial={{ rotate: -80 }}
               animate={{ rotate: 62 }}
               transition={{ duration: 1.6, ease: "easeOut" }}

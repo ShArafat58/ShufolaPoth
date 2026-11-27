@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import ChoiceTile from "../../components/forms/ChoiceTile";
-import LocationSelect from "../../components/forms/LocationSelect";
+import LocationSelect, { EMPTY_LOCATION, type Location } from "../../components/forms/LocationSelect";
 import AppHeader from "../../components/layout/AppHeader";
 import ResponsiveBackground from "../../components/layout/ResponsiveBackground";
 import Button from "../../components/ui/Button";
@@ -18,6 +18,9 @@ import { apiErrorMessage } from "../../utils/apiError";
 import { localDigits } from "../../utils/banglaDigits";
 import { getSavedFarmerId, saveFarmerId } from "../../utils/farmerStorage";
 import { nameOf } from "../../utils/i18nName";
+
+/** Demo upazila with seeded plans and demand (ids from nuhil/bangladesh-geocode). */
+const DEMO_LOCATION: Location = { divisionId: 2, districtId: 14, upazilaId: 133 };
 
 const LAND_TYPES: { value: LandType; icon: string }[] = [
   { value: "high", icon: "⛰️" },
@@ -42,7 +45,8 @@ export default function FarmerForm() {
 
   const [name, setName] = useState("");
   const [village, setVillage] = useState("");
-  const [upazilaId, setUpazilaId] = useState<number | null>(null);
+  const [location, setLocation] = useState<Location>(EMPTY_LOCATION);
+  const upazilaId = location.upazilaId;
   const [cropCode, setCropCode] = useState("");
   const [area, setArea] = useState(1);
   const [landType, setLandType] = useState<LandType | "">("");
@@ -67,6 +71,15 @@ export default function FarmerForm() {
     }
     setErrors(next);
     return Object.keys(next).length === 0;
+  }
+
+  /** Fills the demo scenario (Shibganj, Bogura - potato) so a visitor sees a full result in seconds. */
+  function fillDemo() {
+    setName((current) => current.trim() || t("farmerForm.demoName"));
+    setLocation(DEMO_LOCATION);
+    setCropCode("potato");
+    setArea(5);
+    setErrors({});
   }
 
   function go(to: number) {
@@ -161,7 +174,14 @@ export default function FarmerForm() {
                         <Input required label={t("farmerForm.name")} placeholder={t("farmerForm.namePh")} value={name} onChange={(e) => setName(e.target.value)} error={errors.name} autoComplete="name" />
                         <Input label={t("farmerForm.village")} placeholder={t("farmerForm.villagePh")} value={village} onChange={(e) => setVillage(e.target.value)} />
                       </div>
-                      <LocationSelect upazilaId={upazilaId} onChange={setUpazilaId} error={errors.upazila} />
+                      <LocationSelect value={location} onChange={setLocation} error={errors.upazila} />
+                      <button
+                        type="button"
+                        onClick={fillDemo}
+                        className="self-start rounded-full border border-gold-300 bg-gold-100/90 px-4 py-2 text-sm font-bold text-gold-700 shadow-sm transition hover:bg-gold-300 hover:text-leaf-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+                      >
+                        ✨ {t("farmerForm.demoChip")}
+                      </button>
                     </>
                   )}
 

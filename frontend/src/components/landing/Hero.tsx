@@ -15,7 +15,7 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const mx = useMotionValue(50);
   const my = useMotionValue(40);
-  const spotlight = useMotionTemplate`radial-gradient(600px circle at ${mx}% ${my}%, rgba(242,210,122,0.18), transparent 60%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(242,210,122,0.09), transparent 65%)`;
 
   function onMove(event: MouseEvent<HTMLElement>) {
     if (reduce) return;

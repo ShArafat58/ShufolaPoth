@@ -99,12 +99,14 @@ function ResultBody({
   const pct = (x: number) => n(Math.round(x * 100));
 
   const basisText = !crowd
-    ? t("farmerResult.basis.none")
+    ? t("farmerResult.basis.national", { crop: planCrop })
     : crowd.basis === "demand" && crowd.ratio !== null
       ? t("farmerResult.basis.demand", { crop: planCrop, pct: pct(crowd.ratio) })
       : crowd.basis === "share"
         ? t("farmerResult.basis.share", { crop: planCrop, pct: pct(crowd.share) })
-        : t("farmerResult.basis.none");
+        : t("farmerResult.basis.national", { crop: planCrop });
+  const reasonOf = (c: CropCrowd) => (lang === "bn" ? c.national.reason_bn : c.national.reason_en);
+  const upazilaFarmers = data.upazila_crops.reduce((sum, c) => sum + c.farmers, 0);
 
   const maxBigha = Math.max(1, ...data.upazila_crops.map((c) => c.planned_bigha));
 
@@ -131,6 +133,17 @@ function ResultBody({
                 {t("farmerResult.farmersCount", { n: n(crowd.farmers), bigha: n(crowd.planned_bigha), crop: planCrop })}
               </p>
             )}
+            {crowd && reasonOf(crowd) && (
+              <div className="w-full rounded-xl border border-leaf-100 bg-leaf-50/90 p-3 text-left">
+                <p className="text-xs font-bold uppercase tracking-wide text-leaf-700">{t("farmerResult.countryTitle")}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-800">{reasonOf(crowd)}</p>
+                {crowd.national.url && (
+                  <a href={crowd.national.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-leaf-700 underline underline-offset-2 hover:text-leaf-900">
+                    {t("farmerResult.source", { source: crowd.national.source })} ↗
+                  </a>
+                )}
+              </div>
+            )}
           </GlassCard>
         </Reveal>
 
@@ -152,8 +165,10 @@ function ResultBody({
                     <CropIcon code={alt.crop_code} size={44} />
                     <div className="flex-1">
                       <p className="font-bold text-leaf-900">{cropName(alt)}</p>
-                      {alt.room_bigha !== null && alt.room_bigha > 0 && (
+                      {alt.room_bigha !== null && alt.room_bigha > 0 ? (
                         <p className="text-sm text-slate-600">{t("farmerResult.altRoom", { n: n(Math.round(alt.room_bigha)) })}</p>
+                      ) : (
+                        reasonOf(alt) && <p className="line-clamp-2 text-sm text-slate-600">{reasonOf(alt)}</p>
                       )}
                     </div>
                     <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold text-white ${RISK_BAR[alt.risk]}`}>{t(`riskShort.${alt.risk}`)}</span>
@@ -169,6 +184,7 @@ function ResultBody({
         <Reveal>
           <GlassCard className="bg-white/75">
             <h2 className="mb-4 text-2xl text-leaf-900">{t("farmerResult.areaTitle")}</h2>
+            {upazilaFarmers <= 1 && <p className="mb-4 rounded-xl bg-gold-100/80 p-3 text-sm font-semibold text-gold-700">🌱 {t("farmerResult.firstFarmer")}</p>}
             <ul className="flex flex-col gap-3">
               {data.upazila_crops.map((c) => (
                 <li key={c.crop_code} className="grid grid-cols-[7rem_1fr_auto] items-center gap-3 sm:grid-cols-[10rem_1fr_auto]">

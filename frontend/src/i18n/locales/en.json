@@ -94,7 +94,9 @@
           "title": "Time machine",
           "desc": "Replays the 2024-25 potato crash: how much loss early warning could have prevented."
         }
-      ]
+      ],
+      "scrollHint": "Scroll down",
+      "stepOf": "Step {{n}} of {{total}}"
     },
     "phone": {
       "listening": "Listening…",
@@ -201,7 +203,9 @@
     },
     "saved": "Your earlier plan is saved on this phone.",
     "seeSaved": "See earlier result",
-    "requiredNote": "Fields marked are required"
+    "requiredNote": "Fields marked are required",
+    "demoChip": "See demo: Shibganj, Bogura · Potato",
+    "demoName": "Rahim Mia"
   },
   "farmerResult": {
     "greeting": "{{name}}, your result",
@@ -211,7 +215,7 @@
     "basis": {
       "demand": "This season your upazila is planting {{crop}} at {{pct}}% of demand",
       "share": "{{pct}}% of all planned land in your upazila is {{crop}}",
-      "none": "Not enough farmers from your upazila have shared plans yet. The meter gets better as more join."
+      "national": "Your upazila has little data yet, so the {{crop}} risk is based on the country-level market."
     },
     "farmersCount": "{{n}} farmers are planting {{crop}} on {{bigha}} bigha in total",
     "altTitle": "Lower-risk crops for your land",
@@ -224,7 +228,10 @@
     "advEmptyDesc": "When your area's agriculture officer sends advice, it will show here.",
     "newPlan": "New plan",
     "home": "Home",
-    "demoNote": "Demand figures in demo areas are examples."
+    "demoNote": "Demand figures in demo areas are examples.",
+    "countryTitle": "What the national market says",
+    "source": "Source: {{source}}",
+    "firstFarmer": "You are the first farmer from your upazila this season. As more farmers join, the local picture gets sharper."
   },
   "riskShort": {
     "low": "Low risk",

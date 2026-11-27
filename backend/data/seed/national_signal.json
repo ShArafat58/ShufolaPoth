@@ -1,0 +1,111 @@
+{
+  "_about": "Country-level market signal per crop. Used when an upazila has too few plans and no demand baseline. risk: low = the country needs more of this crop; mid = prices often fall in the harvest season; high = the country already grows more than it needs. Check sources before each season.",
+  "_updated": "2026-11-27",
+  "crops": {
+    "potato": {
+      "risk": "high",
+      "reason_bn": "গত বছর দেশে আলু হয়েছে প্রায় ১.১৫ কোটি টন, কিন্তু চাহিদা প্রায় ৯০ লাখ টন। হিমাগারে আগের আলু এখনো পড়ে আছে, তাই দাম খরচের নিচে নামার ঝুঁকি বেশি।",
+      "reason_en": "Last year Bangladesh grew about 11.5 million tonnes of potato against a demand of about 9 million. Old stock is still in cold storage, so prices can fall below cost.",
+      "source": "The Daily Star",
+      "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026"
+    },
+    "onion": {
+      "risk": "mid",
+      "reason_bn": "এবার পেঁয়াজের উৎপাদন লক্ষ্য প্রায় ৪২.৬ লাখ টন, আর দেশের চাহিদা ৩৫–৩৬ লাখ টন। ফলন ভালো হলে মৌসুমে দাম পড়ে যেতে পারে, তবে সংরক্ষণ করতে পারলে ঝুঁকি কমে।",
+      "reason_en": "This year's onion target is about 4.26 million tonnes, while the country needs 3.5 to 3.6 million. With a good harvest, prices can fall at harvest time; storage lowers the risk.",
+      "source": "BSS",
+      "url": "https://www.bssnews.net/news/381207"
+    },
+    "garlic": {
+      "risk": "low",
+      "reason_bn": "দেশে রসুনের উৎপাদন চাহিদার চেয়ে কম, প্রতি বছর বিদেশ থেকে আমদানি করতে হয়। তাই দেশি রসুনের বাজার আছে।",
+      "reason_en": "Bangladesh does not grow enough garlic and imports it every year, so local garlic has a market.",
+      "source": "Daily Sun",
+      "url": "https://www.daily-sun.com/post/734541"
+    },
+    "tomato": {
+      "risk": "mid",
+      "reason_bn": "শীতের ভরা মৌসুমে টমেটোর সরবরাহ অনেক বেড়ে যায় আর দাম পড়ে যায়। আগাম লাগাতে পারলে দাম ভালো পাওয়া যায়।",
+      "reason_en": "In peak winter, tomato supply rises sharply and prices drop. Early planting usually gets a better price.",
+      "source": "The Financial Express",
+      "url": "https://thefinancialexpress.com.bd/trade/veg-onion-potato-prices-down-rice-gets-dearer"
+    },
+    "maize": {
+      "risk": "low",
+      "reason_bn": "পোলট্রি ও মাছের খাদ্যের জন্য দেশে বছরে প্রায় ৭০ লাখ টন ভুট্টা লাগে, আর প্রায় ১৫ লাখ টন আমদানি করতে হয়। চাহিদা স্থির, দামও ভালো।",
+      "reason_en": "The feed industry needs about 7 million tonnes of maize a year and about 1.5 million is imported. Demand is steady and prices are good.",
+      "source": "The Daily Star",
+      "url": "https://online-d11.thedailystar.net/business/economy/news/bangladeshs-corn-imports-shift-away-india-brazil-us-4151086"
+    },
+    "wheat": {
+      "risk": "low",
+      "reason_bn": "দেশে বছরে প্রায় ৭০ লাখ টন গম লাগে, কিন্তু উৎপাদন মাত্র প্রায় ১০ লাখ টন। বাকিটা আমদানি হয়, তাই দেশি গমের চাহিদা থাকে।",
+      "reason_en": "Bangladesh needs about 7 million tonnes of wheat a year but grows only about 1 million. The rest is imported, so local wheat sells.",
+      "source": "The Business Standard",
+      "url": "https://www.tbsnews.net/bangladesh/falling-global-prices-policy-gaps-push-wheat-imports-far-beyond-demand-1353791"
+    },
+    "mustard": {
+      "risk": "low",
+      "reason_bn": "দেশের ভোজ্যতেলের বেশিরভাগই আমদানি হয়। সরকারও সরিষা চাষ বাড়াতে উৎসাহ দিচ্ছে, তাই সরিষার বাজার নিরাপদ।",
+      "reason_en": "Most of the country's cooking oil is imported, and the government is pushing more mustard. The market for mustard is safe.",
+      "source": "Dhaka Tribune",
+      "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed"
+    },
+    "lentil": {
+      "risk": "low",
+      "reason_bn": "দেশে ডালের চাহিদা বছরে প্রায় ২৫ লাখ টন, কিন্তু উৎপাদন ১০ লাখ টনেরও কম। মসুর ডালের ঘাটতি আছে, তাই দাম পড়ার ঝুঁকি কম।",
+      "reason_en": "The country needs about 2.5 million tonnes of pulses a year but grows under 1 million. Lentil is short, so the price risk is low.",
+      "source": "Dhaka Tribune",
+      "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed"
+    },
+    "sweet_pumpkin": {
+      "risk": "mid",
+      "reason_bn": "শীতের সবজির ভরা মৌসুমে মাঠে দাম কমে যায়। মিষ্টিকুমড়া অনেকদিন রাখা যায়, তাই একটু পরে বিক্রি করলে দাম ভালো পাওয়া যায়।",
+      "reason_en": "Winter vegetable prices fall in the field at peak season. Sweet pumpkin keeps for weeks, so selling a little later helps.",
+      "source": "The Financial Express",
+      "url": "https://thefinancialexpress.com.bd/economy/huge-farm-to-city-price-gap-keeps-veggie-costs-high"
+    },
+    "cauliflower": {
+      "risk": "mid",
+      "reason_bn": "আগাম ফুলকপিতে লাভ হয়, কিন্তু নাবি জাতের ফুলকপি ভরা মৌসুমে খরচের চেয়েও কম দামে বিক্রি হয়েছে।",
+      "reason_en": "Early cauliflower makes a profit, but late cauliflower has sold below cost in peak season.",
+      "source": "The Financial Express",
+      "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401"
+    },
+    "cabbage": {
+      "risk": "mid",
+      "reason_bn": "শীতের মাঝামাঝি বাঁধাকপির সরবরাহ অনেক বেড়ে যায়, তখন মাঠে দাম খুব কমে যায়। আগাম লাগানো নিরাপদ।",
+      "reason_en": "Cabbage supply jumps in mid-winter and field prices drop hard. Planting early is safer.",
+      "source": "The Financial Express",
+      "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401"
+    },
+    "brinjal": {
+      "risk": "mid",
+      "reason_bn": "উত্তরাঞ্চলে ভরা মৌসুমে বেগুনের দাম কয়েক দিনেই তিন ভাগের এক ভাগে নেমে আসার ঘটনা আছে।",
+      "reason_en": "In the north, brinjal prices have fallen to a third within a week at peak season.",
+      "source": "The Daily Star",
+      "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069"
+    },
+    "boro_rice": {
+      "risk": "mid",
+      "reason_bn": "বোরো ধানের রেকর্ড ফলনের আশা করা হচ্ছে, কিন্তু কৃষকরা ধানের দাম কমে যাওয়া নিয়ে চিন্তিত। সরকারি ক্রয়ে বিক্রি করতে পারলে ঝুঁকি কমে।",
+      "reason_en": "A record Boro harvest is expected, but paddy prices are falling. Selling to government procurement lowers the risk.",
+      "source": "The Financial Express",
+      "url": "https://today.thefinancialexpress.com.bd/print/record-boro-harvest-likely-amid-falling-paddy-prices-1776706186"
+    },
+    "aman_rice": {
+      "risk": "mid",
+      "reason_bn": "দেশে ধানের উৎপাদন গড়ের চেয়ে বেশি। চাহিদা সবসময় থাকে, তবে ফলন বেশি হলে কাটার সময় দাম কিছুটা কমে।",
+      "reason_en": "Paddy output is above average. Demand is always there, but prices dip at harvest when the crop is big.",
+      "source": "FAO GIEWS",
+      "url": "https://cb.apps.fao.org/country.jsp?code=BGD"
+    },
+    "jute": {
+      "risk": "low",
+      "reason_bn": "দেশে-বিদেশে পাটের চাহিদা বাড়ছে। এ বছর অনেক জেলায় পাটের দাম গত বছরের চেয়ে মণপ্রতি ১,০০০ টাকার বেশি।",
+      "reason_en": "Demand for jute is rising at home and abroad. This year many districts got over Tk 1,000 more per maund than last year.",
+      "source": "Dhaka Tribune",
+      "url": "https://www.dhakatribune.com/bangladesh/nation/422429/bumper-jute-harvest-fair-prices-bring-smiles-to"
+    }
+  }
+}

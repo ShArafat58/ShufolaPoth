@@ -38,10 +38,22 @@ class CrowdEngineTests(TestCase):
         self.assertAlmostEqual(crowd["potato"].ratio, 1.5, places=2)
         self.assertEqual(crowd["maize"].risk, "low")
 
-    def test_no_demand_and_few_plans_is_unknown(self):
+    def test_few_plans_use_the_country_signal(self):
         self.plan(self.pumpkin, "2")
         crowd = upazila_crowd(self.upazila.id, "rabi", 2027)
-        self.assertEqual(crowd["sweet_pumpkin"].risk, "unknown")
+        self.assertEqual(crowd["sweet_pumpkin"].basis, "national")
+        self.assertEqual(crowd["sweet_pumpkin"].risk, "mid")
+        self.assertTrue(crowd["sweet_pumpkin"].national["url"].startswith("https://"))
+
+    def test_share_risk_is_never_below_the_country_signal(self):
+        DemandBaseline.objects.all().delete()
+        for _ in range(5):
+            self.plan(self.maize, "4")
+        self.plan(self.potato, "1")  # small local share, but the country already has too much potato
+        crowd = upazila_crowd(self.upazila.id, "rabi", 2027)
+        self.assertEqual(crowd["potato"].basis, "share")
+        self.assertEqual(crowd["potato"].risk, "high")
+        self.assertEqual(crowd["maize"].risk, "high")  # 95% of local area
 
     def test_alternatives_skip_crops_that_need_water(self):
         self.plan(self.potato, "15")

@@ -1,4 +1,4 @@
-import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { localDigits } from "../../utils/banglaDigits";
@@ -16,6 +16,45 @@ function PhoneFrame({ step }: { step: number }) {
           <PhoneScreen step={step} />
         </AnimatePresence>
       </div>
+    </div>
+  );
+}
+
+/** Step dots + a bouncing "scroll down" cue, so visitors know more is coming. Hidden on the last step. */
+function ScrollCue({ active, total }: { active: number; total: number }) {
+  const { t, i18n } = useTranslation();
+  const reduce = useReducedMotion();
+  const last = active >= total - 1;
+  return (
+    <div className="mt-6 flex flex-col items-center gap-3" aria-live="polite">
+      <div className="flex items-center gap-2" aria-label={t("landing.solution.stepOf", { n: localDigits(active + 1, i18n.language), total: localDigits(total, i18n.language) })}>
+        {Array.from({ length: total }, (_, i) => (
+          <span
+            key={i}
+            className={`h-3 rounded-full transition-all duration-500 ${i === active ? "w-10 bg-gold-300" : i < active ? "w-3 bg-white/80" : "w-3 bg-white/30"}`}
+          />
+        ))}
+      </div>
+      <AnimatePresence>
+        {!last && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="flex flex-col items-center gap-1 rounded-full bg-black/25 px-5 py-2 text-lg font-bold text-white drop-shadow backdrop-blur-sm"
+          >
+            <span>{t("landing.solution.scrollHint")}</span>
+            <motion.span
+              aria-hidden="true"
+              className="text-3xl leading-none text-gold-300"
+              animate={reduce ? undefined : { y: [0, 8, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              ↓
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -62,8 +101,9 @@ export default function SolutionScroll() {
             ))}
           </div>
           <div className="relative">
-            <div className="sticky top-[calc(50vh-220px)]">
+            <div className="sticky top-[calc(50vh-260px)]">
               <PhoneFrame step={active} />
+              <ScrollCue active={active} total={steps.length} />
             </div>
           </div>
         </div>
