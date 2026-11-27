@@ -30,10 +30,14 @@ export default {
       keyframes: {
         breathe: { "0%, 100%": { transform: "scale(1)" }, "50%": { transform: "scale(1.08)" } },
         "fade-in": { from: { opacity: "0", transform: "translateY(6px)" }, to: { opacity: "1", transform: "none" } },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        "marquee-reverse": { from: { transform: "translateX(-50%)" }, to: { transform: "translateX(0)" } },
       },
       animation: {
         breathe: "breathe 2.4s ease-in-out infinite",
         "fade-in": "fade-in 0.35s ease-out both",
+        marquee: "marquee 45s linear infinite",
+        "marquee-reverse": "marquee-reverse 50s linear infinite",
       },
     },
   },

@@ -122,7 +122,7 @@ export default function FarmerForm() {
   return (
     <>
       <ResponsiveBackground image="farmerLogin" overlay="dark" />
-      <AppHeader />
+      <AppHeader back="/" />
       <main className="mx-auto flex min-h-[calc(100svh-60px)] max-w-3xl flex-col justify-center gap-4 px-4 py-8">
         {savedId && (
           <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>

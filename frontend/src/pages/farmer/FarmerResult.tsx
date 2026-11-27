@@ -13,6 +13,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import GlassCard from "../../components/ui/GlassCard";
 import Loader from "../../components/ui/Loader";
 import Reveal from "../../components/ui/Reveal";
+import SourceLink from "../../components/ui/SourceLink";
 import { getFarmerSummary } from "../../services/farmers";
 import type { CropCrowd, FarmerSummary, Risk } from "../../types";
 import { apiErrorMessage } from "../../utils/apiError";
@@ -59,7 +60,7 @@ export default function FarmerResult() {
   return (
     <>
       <ResponsiveBackground image="farmerApp" overlay="none" />
-      <AppHeader actions={headerActions} />
+      <AppHeader actions={headerActions} back="/farmer" />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8">
         {error ? (
           <GlassCard className="bg-white/80 text-center">
@@ -146,11 +147,7 @@ function ResultBody({
               <div className="w-full rounded-xl border border-leaf-100 bg-leaf-50/90 p-3 text-left">
                 <p className="text-xs font-bold uppercase tracking-wide text-leaf-700">{t("farmerResult.countryTitle")}</p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-800">{reasonOf(crowd)}</p>
-                {crowd.national.url && (
-                  <a href={crowd.national.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-leaf-700 underline underline-offset-2 hover:text-leaf-900">
-                    {t("farmerResult.source", { source: crowd.national.source })} ↗
-                  </a>
-                )}
+                {crowd.national.url && <SourceLink href={crowd.national.url} source={crowd.national.source} className="mt-2" />}
               </div>
             )}
           </GlassCard>

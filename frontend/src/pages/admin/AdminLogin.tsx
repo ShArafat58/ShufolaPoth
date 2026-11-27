@@ -72,7 +72,7 @@ export default function AdminLogin() {
   return (
     <>
       <ResponsiveBackground image="admin" overlay="none" />
-      <AppHeader />
+      <AppHeader back="/" />
       <main className="mx-auto flex min-h-[calc(100vh-64px)] max-w-md flex-col justify-center px-4 py-10">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <GlassCard className="bg-white/60">

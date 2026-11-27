@@ -7,6 +7,7 @@ import ResponsiveBackground from "../../components/layout/ResponsiveBackground";
 import CropIcon from "../../components/ui/CropIcon";
 import GlassCard from "../../components/ui/GlassCard";
 import Reveal from "../../components/ui/Reveal";
+import SourceLink from "../../components/ui/SourceLink";
 import { localDigits } from "../../utils/banglaDigits";
 
 type Stat = { value: string; label: string; source: string; url: string };
@@ -105,9 +106,7 @@ export default function Guide() {
                 <GlassCard className="h-full bg-white/85">
                   <p className="text-3xl font-bold text-risk-high">{s.value}</p>
                   <p className="mt-1 text-slate-800">{s.label}</p>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-semibold text-leaf-700 underline underline-offset-2">
-                    {t("farmerResult.source", { source: s.source })} ↗
-                  </a>
+                  <SourceLink href={s.url} source={s.source} className="mt-2" />
                 </GlassCard>
               </Reveal>
             ))}

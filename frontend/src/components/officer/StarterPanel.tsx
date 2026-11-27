@@ -10,6 +10,7 @@ import Button from "../ui/Button";
 import CropIcon from "../ui/CropIcon";
 import GlassCard from "../ui/GlassCard";
 import RiskBadge from "./RiskBadge";
+import SourceLink from "../ui/SourceLink";
 
 /** For an upazila with no plans yet: how to start, plus the real national market picture. */
 export default function StarterPanel({ onChanged }: { onChanged: () => void }) {
@@ -102,11 +103,7 @@ export default function StarterPanel({ onChanged }: { onChanged: () => void }) {
                     <RiskBadge risk={m.risk} />
                   </div>
                   <p className="mt-1 line-clamp-3 text-sm text-slate-700">{lang === "en" ? m.reason_en : m.reason_bn}</p>
-                  {m.url && (
-                    <a href={m.url} target="_blank" rel="noreferrer" className="text-xs font-semibold text-leaf-700 underline underline-offset-2">
-                      {t("farmerResult.source", { source: m.source })} ↗
-                    </a>
-                  )}
+                  {m.url && <SourceLink href={m.url} source={m.source} className="mt-1" />}
                 </div>
               </li>
             ))}

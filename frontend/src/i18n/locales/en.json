@@ -19,7 +19,8 @@
   "common": {
     "loading": "Loading…",
     "retry": "Try again",
-    "empty": "No data yet"
+    "empty": "No data yet",
+    "sourceLabel": "Source"
   },
   "notFound": {
     "title": "Page not found",
@@ -120,9 +121,75 @@
       "time": "Open the Time Machine"
     },
     "footer": {
-      "made": "Built for TechArenaX Vibe Coding Challenge — Season 01",
       "sources": "Sources",
       "demo": "Demo farmers and demand figures are examples, not real survey data."
+    },
+    "news": {
+      "kicker": "In the news",
+      "title": "Surplus and shortage in one country",
+      "sub": "Some crops grow so much that prices crash; others are imported. Putting land in the right crop eases both.",
+      "legend": "📉 red = more than needed · 📦 green = shortage, imported · tap a card to open the news",
+      "items": [
+        {
+          "text": "Potato output about 11.5 million t; demand about 9 million t",
+          "source": "The Daily Star",
+          "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026",
+          "kind": "surplus"
+        },
+        {
+          "text": "Bogura planted potato on 5,375 ha above its target",
+          "source": "Dhaka Tribune",
+          "url": "https://www.dhakatribune.com/bangladesh/nation/407445/bogra-farmers-suffer-losses-as-potato-prices-fall",
+          "kind": "surplus"
+        },
+        {
+          "text": "Brinjal sold at Tk 3 a kg in the field at peak season",
+          "source": "The Daily Star",
+          "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069",
+          "kind": "surplus"
+        },
+        {
+          "text": "Late cauliflower and cabbage sold below cost",
+          "source": "The Financial Express",
+          "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401",
+          "kind": "surplus"
+        },
+        {
+          "text": "About 0.22 million t of old potato still in Rangpur cold stores",
+          "source": "The Financial Express",
+          "url": "https://thefinancialexpress.com.bd/trade/higher-production-costs-falling-prices-put-growers-in-trouble",
+          "kind": "surplus"
+        },
+        {
+          "text": "Wheat demand about 7 million t; local crop about 1 million t",
+          "source": "The Business Standard",
+          "url": "https://www.tbsnews.net/bangladesh/falling-global-prices-policy-gaps-push-wheat-imports-far-beyond-demand-1353791",
+          "kind": "shortage"
+        },
+        {
+          "text": "Pulse demand 2.5 million t; output under 1 million t",
+          "source": "Dhaka Tribune",
+          "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed",
+          "kind": "shortage"
+        },
+        {
+          "text": "About 1.5 million t of maize imported a year for feed",
+          "source": "The Daily Star",
+          "url": "https://online-d11.thedailystar.net/business/economy/news/bangladeshs-corn-imports-shift-away-india-brazil-us-4151086",
+          "kind": "shortage"
+        },
+        {
+          "text": "Garlic is imported every year to fill the gap",
+          "source": "Daily Sun",
+          "url": "https://www.daily-sun.com/post/734541",
+          "kind": "shortage"
+        }
+      ]
+    },
+    "roles": {
+      "kicker": "Three roles",
+      "title": "One app for three people",
+      "more": "See the full project guide"
     }
   },
   "placeholder": {

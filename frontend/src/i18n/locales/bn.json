@@ -19,7 +19,8 @@
   "common": {
     "loading": "লোড হচ্ছে…",
     "retry": "আবার চেষ্টা করুন",
-    "empty": "এখনো কোনো তথ্য নেই"
+    "empty": "এখনো কোনো তথ্য নেই",
+    "sourceLabel": "সূত্র"
   },
   "notFound": {
     "title": "পেজটি পাওয়া যায়নি",
@@ -120,9 +121,75 @@
       "time": "টাইম মেশিন দেখুন"
     },
     "footer": {
-      "made": "TechArenaX Vibe Coding Challenge — Season 01 এর জন্য তৈরি",
       "sources": "তথ্যসূত্র",
       "demo": "ডেমোর কৃষক ও চাহিদার সংখ্যা উদাহরণ হিসেবে তৈরি, আসল জরিপ নয়।"
+    },
+    "news": {
+      "kicker": "খবরের পাতায়",
+      "title": "একই দেশে বাড়তি আর ঘাটতি",
+      "sub": "কিছু ফসল এত বেশি হয় যে দাম পড়ে যায়, আবার কিছু ফসল বিদেশ থেকে আনতে হয়। ঠিক ফসলে জমি গেলে দুটোই কমে।",
+      "legend": "📉 লাল = দরকারের চেয়ে বেশি · 📦 সবুজ = ঘাটতি, আমদানি হয় · ঘরে চাপ দিলে মূল খবর খুলবে",
+      "items": [
+        {
+          "text": "আলু হয়েছে প্রায় ১.১৫ কোটি টন, চাহিদা ৯০ লাখ টন",
+          "source": "The Daily Star",
+          "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026",
+          "kind": "surplus"
+        },
+        {
+          "text": "বগুড়ায় লক্ষ্যের চেয়ে ৫,৩৭৫ হেক্টর বেশি জমিতে আলু",
+          "source": "Dhaka Tribune",
+          "url": "https://www.dhakatribune.com/bangladesh/nation/407445/bogra-farmers-suffer-losses-as-potato-prices-fall",
+          "kind": "surplus"
+        },
+        {
+          "text": "ভরা মৌসুমে মাঠে বেগুন কেজিপ্রতি ৩ টাকায়",
+          "source": "The Daily Star",
+          "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069",
+          "kind": "surplus"
+        },
+        {
+          "text": "নাবি ফুলকপি-বাঁধাকপি খরচের চেয়েও কম দামে বিক্রি",
+          "source": "The Financial Express",
+          "url": "https://today.thefinancialexpress.com.bd/print/price-fall-upsets-veggie-farmers-in-rangpur-lalmonirhat-magura-1736444401",
+          "kind": "surplus"
+        },
+        {
+          "text": "রংপুরের হিমাগারে আগের মৌসুমের প্রায় ২.২ লাখ টন আলু",
+          "source": "The Financial Express",
+          "url": "https://thefinancialexpress.com.bd/trade/higher-production-costs-falling-prices-put-growers-in-trouble",
+          "kind": "surplus"
+        },
+        {
+          "text": "গমের চাহিদা প্রায় ৭০ লাখ টন, দেশে হয় ১০ লাখ টন",
+          "source": "The Business Standard",
+          "url": "https://www.tbsnews.net/bangladesh/falling-global-prices-policy-gaps-push-wheat-imports-far-beyond-demand-1353791",
+          "kind": "shortage"
+        },
+        {
+          "text": "ডালের চাহিদা ২৫ লাখ টন, উৎপাদন ১০ লাখ টনেরও কম",
+          "source": "Dhaka Tribune",
+          "url": "https://www.dhakatribune.com/bangladesh/nation/424821/badc-project-targets-higher-pulse-oilseed",
+          "kind": "shortage"
+        },
+        {
+          "text": "পশুখাদ্যের জন্য বছরে প্রায় ১৫ লাখ টন ভুট্টা আমদানি",
+          "source": "The Daily Star",
+          "url": "https://online-d11.thedailystar.net/business/economy/news/bangladeshs-corn-imports-shift-away-india-brazil-us-4151086",
+          "kind": "shortage"
+        },
+        {
+          "text": "রসুনের ঘাটতি মেটাতে প্রতি বছর আমদানি",
+          "source": "Daily Sun",
+          "url": "https://www.daily-sun.com/post/734541",
+          "kind": "shortage"
+        }
+      ]
+    },
+    "roles": {
+      "kicker": "তিন চরিত্র",
+      "title": "তিন জনের জন্য এক অ্যাপ",
+      "more": "পুরো প্রজেক্ট পরিচিতি দেখুন"
     }
   },
   "placeholder": {

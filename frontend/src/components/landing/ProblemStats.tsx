@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import CountUp from "../ui/CountUp";
 import GlassCard from "../ui/GlassCard";
+import SourceLink from "../ui/SourceLink";
 import Reveal from "../ui/Reveal";
 
 const STATS = [
@@ -43,14 +44,7 @@ export default function ProblemStats() {
                   className="font-display text-4xl text-gold-300 md:text-5xl"
                 />
                 <p className="text-white/90">{t(`landing.problem.${stat.key}.vs`)}</p>
-                <a
-                  href={stat.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-auto text-sm text-leaf-200 underline decoration-dotted underline-offset-4 hover:text-white"
-                >
-                  {t("landing.footer.sources")}: {t(`landing.problem.${stat.key}.source`)} ↗
-                </a>
+                <SourceLink href={stat.url} source={t(`landing.problem.${stat.key}.source`)} className="mt-auto" />
               </GlassCard>
             </Reveal>
           ))}

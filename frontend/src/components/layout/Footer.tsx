@@ -14,8 +14,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="max-w-md text-sm">
-          <p>{t("landing.footer.made")}</p>
-          <p className="mt-1 text-white/70">{t("landing.footer.demo")}</p>
+          <p className="rounded-xl border border-gold-300 bg-gold-100 px-4 py-3 text-base font-bold text-leaf-900 shadow">🧪 {t("landing.footer.demo")}</p>
         </div>
       </div>
     </footer>
