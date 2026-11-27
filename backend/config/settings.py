@@ -21,7 +21,12 @@ INSTALLED_APPS = [
     # Third party
     "rest_framework",
     "corsheaders",
-    # Local apps are added in step S5
+    # Local apps
+    "apps.accounts",
+    "apps.geo",
+    "apps.crops",
+    "apps.farmers",
+    "apps.planning",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -51,8 +56,8 @@ TEMPLATES = [
 ]
 WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+    "default": dj_database_url.parse(
+        os.getenv("DATABASE_URL") or f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
     )
 }
