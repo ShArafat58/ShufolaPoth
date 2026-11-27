@@ -95,3 +95,46 @@ export type FarmerPlanInput = {
   has_irrigation?: boolean | null;
   previous_crop_code?: string | null;
 };
+
+export type Role = "admin" | "officer";
+
+export type SessionUser = {
+  username: string;
+  full_name: string;
+  role: Role;
+  is_demo: boolean;
+  upazila: { id: number; name_bn: string; name_en: string; district: { name_bn: string; name_en: string } } | null;
+};
+
+export type Session = { access: string; refresh: string; user: SessionUser };
+
+export type PlanSource = "self" | "officer" | "voice";
+
+export type OfficerPlanRow = {
+  farmer_id: string;
+  name: string;
+  village: string;
+  crop: string;
+  crop_name_bn: string;
+  crop_name_en: string;
+  area_bigha: number;
+  land_type: string;
+  source: PlanSource;
+  risk: Risk;
+  is_demo: boolean;
+  created_at: string;
+};
+
+export type OfficerDashboardData = {
+  season: string;
+  year: number;
+  demo_area: boolean;
+  totals: { farmers: number; plans: number; bigha: number; crops: number; high_risk: number };
+  by_source: Record<PlanSource, number>;
+  crops: CropCrowd[];
+  alerts: CropCrowd[];
+  safe: CropCrowd[];
+  recent: OfficerPlanRow[];
+};
+
+export type OfficerFarmersData = { season: string; year: number; count: number; results: OfficerPlanRow[] };

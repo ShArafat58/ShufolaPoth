@@ -248,5 +248,92 @@
     "listen": "Listen",
     "stop": "Stop",
     "noVoice": "This browser has no voice for this language. Try Chrome or your phone."
+  },
+  "auth": {
+    "title": "Agriculture Officer",
+    "subtitle": "See every farmer's plan in your upazila in one place.",
+    "login": "Log in",
+    "register": "New account",
+    "fullName": "Full name",
+    "username": "Username",
+    "usernameHint": "4–30 characters: letters, numbers, _ or .",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "confirm": "Repeat password",
+    "workArea": "Your work area",
+    "loginBtn": "Log in",
+    "registerBtn": "Create account",
+    "or": "or",
+    "demoBtn": "Try as demo officer",
+    "demoNote": "For judges: one click to enter as the demo officer of Shibganj, Bogura.",
+    "err": {
+      "badCredentials": "Username or password is wrong.",
+      "tooMany": "Too many tries. Please wait a little.",
+      "usernameTaken": "This username is already taken.",
+      "usernameFormat": "Use 4–30 letters, numbers, _ or .",
+      "passwordShort": "Password needs at least 8 characters.",
+      "passwordWeak": "This password is too simple. Use a stronger one.",
+      "confirm": "Passwords do not match.",
+      "upazila": "Choose your upazila.",
+      "fullName": "Enter your full name."
+    }
+  },
+  "dash": {
+    "nav": "Dashboard menu",
+    "logout": "Log out"
+  },
+  "officer": {
+    "tabs": {
+      "dashboard": "Dashboard",
+      "farmers": "Farmers"
+    },
+    "morning": "Good morning, {{name}}",
+    "afternoon": "Good afternoon, {{name}}",
+    "evening": "Good evening, {{name}}",
+    "seasonLine": "{{season}} season, {{year}} — your upazila this season",
+    "stat": {
+      "farmers": "Farmers reported",
+      "bigha": "Bigha planned",
+      "crops": "Crops",
+      "highRisk": "High-risk crops"
+    },
+    "alertTitle": "Needs attention now",
+    "alertDemand": "{{crop}}: {{pct}}% of demand is being planted ({{bigha}} bigha). High risk of a price fall.",
+    "alertShare": "{{crop}}: {{pct}}% of all planned land. Too many on one crop.",
+    "safeHint": "Crops with room left: {{crops}}",
+    "cropsTitle": "Crowd by crop",
+    "cropsHint": "Black line = 100% of demand. Past the line, supply is above demand.",
+    "cropLine": "{{bigha}} bigha · {{farmers}} farmers",
+    "ofDemand": "{{pct}}% of demand",
+    "ofArea": "{{pct}}% of land",
+    "demandLine": "100% of demand",
+    "noPlans": "No plans yet",
+    "noPlansDesc": "Plans will show here when farmers use ShufolaPoth.",
+    "recentTitle": "Recent plans",
+    "seeAll": "All farmers →",
+    "source": {
+      "self": "Farmer",
+      "officer": "Officer",
+      "voice": "Voice survey"
+    },
+    "farmersTitle": "Farmers in my upazila",
+    "farmersSubtitle": "Everyone who sent a plan this season.",
+    "search": "Search",
+    "searchPh": "Name or village",
+    "cropFilter": "Crop",
+    "allCrops": "All crops",
+    "riskFilter": "Risk",
+    "allRisks": "All risks",
+    "count": "{{n}} found",
+    "noMatch": "No one found",
+    "noMatchDesc": "Try another word or filter.",
+    "col": {
+      "farmer": "Farmer",
+      "crop": "Crop",
+      "area": "Land",
+      "source": "Reported by",
+      "date": "Date",
+      "risk": "Risk"
+    }
   }
 }

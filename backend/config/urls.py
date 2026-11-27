@@ -10,4 +10,6 @@ urlpatterns = [
     path("api/geo/", include("apps.geo.urls")),
     path("api/crops/", include("apps.crops.urls")),
     path("api/farmers/", include("apps.farmers.urls")),
+    path("api/auth/", include("apps.accounts.urls")),
+    path("api/officer/", include("apps.planning.urls")),
 ]
