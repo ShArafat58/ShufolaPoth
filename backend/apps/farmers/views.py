@@ -7,6 +7,7 @@ from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
 from apps.crops.seasons import current_season, season_year
+from apps.planning.advice import farmer_advice
 from apps.planning.engine.crowd import alternatives, upazila_crowd
 
 from .models import Farmer, Plan
@@ -38,61 +39,88 @@ class FarmerPlanCreate(APIView):
         return Response({"farmer_id": str(farmer.public_id)}, status=status.HTTP_201_CREATED)
 
 
+def farmer_summary(public_id) -> dict | None:
+    """Everything the result page shows for one farmer. None if the farmer has no plan."""
+    farmer = get_object_or_404(Farmer.objects.select_related("upazila__district__division"), public_id=public_id)
+    plan = farmer.plans.select_related("crop", "previous_crop").order_by("-created_at").first()
+    if plan is None:
+        return None
+    return _summary(farmer, plan)
+
+
 class FarmerSummary(APIView):
     """GET /api/farmers/<public_id>/ -> farmer, latest plan, crowd meter and safer alternatives."""
 
     def get(self, request, public_id):
-        farmer = get_object_or_404(Farmer.objects.select_related("upazila__district__division"), public_id=public_id)
-        plan = farmer.plans.select_related("crop", "previous_crop").order_by("-created_at").first()
-        if plan is None:
+        data = farmer_summary(public_id)
+        if data is None:
             return Response({"detail": "No plan"}, status=status.HTTP_404_NOT_FOUND)
+        return Response(data)
 
-        crowd = upazila_crowd(farmer.upazila_id, plan.season, plan.year)
-        chosen = crowd.get(plan.crop.code)
-        alts = alternatives(crowd, plan.crop.code, plan.land_type, plan.has_irrigation)
-        upazila = farmer.upazila
-        advisories = [
-            {
-                "id": a.id,
-                "from_crop": a.from_crop.code,
-                "to_crop": a.to_crop.code,
-                "area_bigha": float(a.area_bigha),
-                "reason_bn": a.reason_bn,
-                "reason_en": a.reason_en,
-                "status": a.status,
-                "created_at": a.created_at.isoformat(),
-            }
-            for a in farmer.advisories.select_related("from_crop", "to_crop").all()
-        ]
-        return Response(
-            {
-                "farmer": {
-                    "id": str(farmer.public_id),
-                    "name": farmer.name,
-                    "village": farmer.village,
-                    "upazila": {"id": upazila.id, "name_bn": upazila.name_bn, "name_en": upazila.name_en},
-                    "district": {"name_bn": upazila.district.name_bn, "name_en": upazila.district.name_en},
-                    "division": {"name_bn": upazila.district.division.name_bn, "name_en": upazila.district.division.name_en},
-                },
-                "plan": {
-                    "id": plan.id,
-                    "crop": plan.crop.code,
-                    "crop_name_bn": plan.crop.name_bn,
-                    "crop_name_en": plan.crop.name_en,
-                    "crop_icon": plan.crop.icon,
-                    "area_bigha": float(plan.area_bigha),
-                    "land_type": plan.land_type,
-                    "has_irrigation": plan.has_irrigation,
-                    "previous_crop": plan.previous_crop.code if plan.previous_crop else None,
-                    "season": plan.season,
-                    "year": plan.year,
-                },
-                "crowd": chosen.to_dict() if chosen else None,
-                "upazila_crops": sorted(
-                    (c.to_dict() for c in crowd.values() if c.planned_bigha > 0),
-                    key=lambda c: -(c["ratio"] if c["ratio"] is not None else c["share"]),
-                ),
-                "alternatives": [a.to_dict() for a in alts],
-                "advisories": advisories,
-            }
-        )
+
+class AdviceThrottle(AnonRateThrottle):
+    rate = "30/hour"
+
+
+class FarmerAdvice(APIView):
+    """GET /api/farmers/<public_id>/advice/?lang=bn|en -> personal advice text (AI, or rules if AI is down)."""
+
+    throttle_classes = [AdviceThrottle]
+
+    def get(self, request, public_id):
+        data = farmer_summary(public_id)
+        if data is None:
+            return Response({"detail": "No plan"}, status=status.HTTP_404_NOT_FOUND)
+        return Response(farmer_advice(data, request.query_params.get("lang", "bn")))
+
+
+def _summary(farmer, plan) -> dict:
+    crowd = upazila_crowd(farmer.upazila_id, plan.season, plan.year)
+    chosen = crowd.get(plan.crop.code)
+    alts = alternatives(crowd, plan.crop.code, plan.land_type, plan.has_irrigation)
+    upazila = farmer.upazila
+    advisories = [
+        {
+            "id": a.id,
+            "from_crop": a.from_crop.code,
+            "to_crop": a.to_crop.code,
+            "area_bigha": float(a.area_bigha),
+            "reason_bn": a.reason_bn,
+            "reason_en": a.reason_en,
+            "status": a.status,
+            "created_at": a.created_at.isoformat(),
+        }
+        for a in farmer.advisories.select_related("from_crop", "to_crop").all()
+    ]
+    return (
+        {
+            "farmer": {
+                "id": str(farmer.public_id),
+                "name": farmer.name,
+                "village": farmer.village,
+                "upazila": {"id": upazila.id, "name_bn": upazila.name_bn, "name_en": upazila.name_en},
+                "district": {"name_bn": upazila.district.name_bn, "name_en": upazila.district.name_en},
+                "division": {"name_bn": upazila.district.division.name_bn, "name_en": upazila.district.division.name_en},
+            },
+            "plan": {
+                "id": plan.id,
+                "crop": plan.crop.code,
+                "crop_name_bn": plan.crop.name_bn,
+                "crop_name_en": plan.crop.name_en,
+                "crop_icon": plan.crop.icon,
+                "area_bigha": float(plan.area_bigha),
+                "land_type": plan.land_type,
+                "has_irrigation": plan.has_irrigation,
+                "previous_crop": plan.previous_crop.code if plan.previous_crop else None,
+                "season": plan.season,
+                "year": plan.year,
+            },
+            "crowd": chosen.to_dict() if chosen else None,
+            "upazila_crops": sorted(
+                (c.to_dict() for c in crowd.values() if c.planned_bigha > 0),
+                key=lambda c: -(c["ratio"] if c["ratio"] is not None else c["share"]),
+            ),
+            "alternatives": [a.to_dict() for a in alts],
+            "advisories": advisories,
+        }
+    )

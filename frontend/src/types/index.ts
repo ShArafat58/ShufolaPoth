@@ -17,6 +17,8 @@ export type Crop = {
 
 export type SeasonCrops = { season: string; year: number; crops: Crop[]; all_crops: Crop[] };
 
+export type FarmerAdvice = { text: string; source: "ai" | "rules"; provider: string | null; lang: "bn" | "en" };
+
 export type CropCrowd = {
   crop_code: string;
   name_bn: string;

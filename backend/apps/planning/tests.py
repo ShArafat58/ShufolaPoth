@@ -60,3 +60,33 @@ class CrowdEngineTests(TestCase):
         crowd = upazila_crowd(self.upazila.id, "rabi", 2027)
         picks = alternatives(crowd, "potato", land_type="medium", has_irrigation=False)
         self.assertEqual([p.crop_code for p in picks], ["sweet_pumpkin"])
+
+
+class AdviceTests(TestCase):
+    SUMMARY = {
+        "farmer": {"name": "Rahim", "upazila": {"name_bn": "শিবগঞ্জ", "name_en": "Shibganj"}, "district": {"name_bn": "বগুড়া", "name_en": "Bogura"}},
+        "plan": {"crop_name_bn": "আলু", "crop_name_en": "Potato", "area_bigha": 5.0, "season": "rabi", "land_type": "", "has_irrigation": True},
+        "crowd": {"risk": "high", "basis": "demand", "ratio": 1.5, "farmers": 12, "national": {"reason_bn": "জোগান বেশি।", "reason_en": "Too much supply."}},
+        "alternatives": [{"name_bn": "ভুট্টা", "name_en": "Maize", "risk": "low", "room_bigha": 20.0, "national": {"reason_bn": "চাহিদা আছে।", "reason_en": "Demand is steady."}}],
+    }
+
+    def test_facts_suggest_moving_half_of_a_high_risk_plan(self):
+        from apps.planning.advice import build_facts
+
+        facts = build_facts(self.SUMMARY, "bn")
+        self.assertEqual(facts["suggest_move_bigha"], 2.5)
+        self.assertEqual(facts["local_percent_of_demand"], 150)
+        self.assertEqual(facts["alternatives"][0]["crop"], "ভুট্টা")
+
+    def test_rules_text_when_no_ai_is_configured(self):
+        from unittest.mock import patch
+
+        from apps.ai.router import AIUnavailable
+        from apps.planning.advice import farmer_advice
+
+        with patch("apps.planning.advice.generate", side_effect=AIUnavailable("down")):
+            bn = farmer_advice(self.SUMMARY, "bn")
+            en = farmer_advice(self.SUMMARY, "en")
+        self.assertEqual(bn["source"], "rules")
+        self.assertIn("২.৫ বিঘায় ভুট্টা", bn["text"])
+        self.assertIn("150%", en["text"])

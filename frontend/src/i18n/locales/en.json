@@ -238,5 +238,14 @@
     "mid": "Careful",
     "high": "High risk",
     "unknown": "Little data"
+  },
+  "advice": {
+    "title": "Advice for you",
+    "byAi": "Written by AI from your data",
+    "byRules": "AI is busy, so this uses simple rules",
+    "writing": "AI is writing your advice…",
+    "listen": "Listen",
+    "stop": "Stop",
+    "noVoice": "This browser has no voice for this language. Try Chrome or your phone."
   }
 }

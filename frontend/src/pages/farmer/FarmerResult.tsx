@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import CrowdGauge from "../../components/charts/CrowdGauge";
+import AiAdviceCard from "../../components/farmer/AiAdviceCard";
 import AppHeader from "../../components/layout/AppHeader";
 import ResponsiveBackground from "../../components/layout/ResponsiveBackground";
 import Button from "../../components/ui/Button";
@@ -72,7 +73,7 @@ export default function FarmerResult() {
             <GlassCard className="bg-white/70"><Loader size="lg" label={t("common.loading")} /></GlassCard>
           </div>
         ) : (
-          <ResultBody data={data} n={n} cropName={cropName} />
+          <ResultBody data={data} n={n} cropName={cropName} farmerId={farmerId} />
         )}
         <p className="text-center text-sm text-white drop-shadow">
           {t("farmerResult.demoNote")} · <Link to="/" className="underline">{t("farmerResult.home")}</Link>
@@ -86,7 +87,9 @@ function ResultBody({
   data,
   n,
   cropName,
+  farmerId,
 }: {
+  farmerId: string;
   data: FarmerSummary;
   n: (v: number | string) => string;
   cropName: (c: { name_bn: string; name_en: string }) => string;
@@ -179,6 +182,10 @@ function ResultBody({
           </GlassCard>
         </Reveal>
       </div>
+
+      <Reveal>
+        <AiAdviceCard farmerId={farmerId} />
+      </Reveal>
 
       {data.upazila_crops.length > 0 && (
         <Reveal>

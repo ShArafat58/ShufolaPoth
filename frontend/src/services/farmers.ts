@@ -1,4 +1,4 @@
-import type { FarmerPlanInput, FarmerSummary, SeasonCrops } from "../types";
+import type { FarmerAdvice, FarmerPlanInput, FarmerSummary, SeasonCrops } from "../types";
 import { api } from "./api";
 
 export async function getSeasonCrops(): Promise<SeasonCrops> {
@@ -11,4 +11,8 @@ export async function createFarmerPlan(input: FarmerPlanInput): Promise<{ farmer
 
 export async function getFarmerSummary(farmerId: string): Promise<FarmerSummary> {
   return (await api.get<FarmerSummary>(`/farmers/${farmerId}/`)).data;
+}
+
+export async function getFarmerAdvice(farmerId: string, lang: "bn" | "en"): Promise<FarmerAdvice> {
+  return (await api.get<FarmerAdvice>(`/farmers/${farmerId}/advice/`, { params: { lang } })).data;
 }
