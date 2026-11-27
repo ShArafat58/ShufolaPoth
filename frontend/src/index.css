@@ -1,8 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply font-body antialiased text-slate-900; }
+  body { @apply bg-leaf-50 font-body text-slate-800 antialiased; }
   h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

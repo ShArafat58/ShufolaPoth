@@ -6,5 +6,10 @@
     "ok": "Server is running ✓",
     "error": "Cannot reach the server"
   },
+  "startup": {
+    "stage1": "🌱 ShufolaPoth is starting… please wait a few seconds",
+    "stage2": "First load takes a little longer, almost there…"
+  },
+  "common": { "loading": "Loading…", "retry": "Try again", "empty": "No data yet" },
   "notFound": { "title": "Page not found", "back": "Back to home" }
 }

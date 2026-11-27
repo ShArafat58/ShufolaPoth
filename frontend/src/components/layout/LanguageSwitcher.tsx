@@ -1,13 +1,21 @@
 import { useTranslation } from "react-i18next";
-export default function LanguageSwitcher() {
+
+type LanguageSwitcherProps = { tone?: "light" | "dark" };
+
+export default function LanguageSwitcher({ tone = "dark" }: LanguageSwitcherProps) {
   const { t, i18n } = useTranslation();
   const next = i18n.language === "bn" ? "en" : "bn";
+  const toneClass =
+    tone === "dark"
+      ? "border-white/40 bg-white/10 text-white hover:bg-white/20"
+      : "border-leaf-200 bg-white text-leaf-800 hover:bg-leaf-50";
+
   return (
     <button
       type="button"
       onClick={() => i18n.changeLanguage(next)}
       aria-label={t("lang.label")}
-      className="rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+      className={`min-h-[40px] rounded-full border px-4 text-sm font-semibold backdrop-blur-md transition ${toneClass}`}
     >
       {t("lang.switch")}
     </button>
