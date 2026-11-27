@@ -16,6 +16,7 @@ class Farmer(models.Model):
         blank=True,
         related_name="registered_farmers",
     )
+    is_demo = models.BooleanField(default=False, help_text="Generated demo data; reset by the seed command.")
     created_at = models.DateTimeField(auto_now_add=True)
     class Meta:
         ordering = ["-created_at"]

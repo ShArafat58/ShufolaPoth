@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "apps.crops",
     "apps.farmers",
     "apps.planning",
+    "apps.ai",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
@@ -92,4 +93,11 @@ SIMPLE_JWT = {
 # AI provider keys (read by apps/ai)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")# AI models (comma separated for Groq; each Groq model has its own free limit)
+GROQ_MODELS = [
+    m.strip()
+    for m in os.getenv("GROQ_MODELS", "openai/gpt-oss-120b,llama-3.3-70b-versatile").split(",")
+    if m.strip()
+]
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
