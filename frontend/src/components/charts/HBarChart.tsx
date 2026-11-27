@@ -10,9 +10,15 @@ export default function HBarChart({ bars, format }: { bars: HBar[]; format: (v: 
   return (
     <ul className="flex flex-col gap-3">
       {bars.map((b, i) => (
-        <li key={b.key} className="grid grid-cols-[minmax(6rem,9rem)_1fr_auto] items-center gap-3">
-          <span className="truncate text-sm font-semibold text-slate-800">{b.label}</span>
-          <div className="h-4 rounded-full bg-slate-200/80">
+        <li key={b.key} className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="min-w-0 truncate text-sm font-semibold text-slate-800">{b.label}</span>
+            <span className="whitespace-nowrap text-sm text-slate-700">
+              <strong>{format(b.value)}</strong>
+              {b.note && <span className="ml-1">{b.note}</span>}
+            </span>
+          </div>
+          <div className="h-3.5 rounded-full bg-slate-200/80">
             <motion.div
               className="h-full rounded-full"
               style={{ backgroundColor: b.color }}
@@ -22,10 +28,6 @@ export default function HBarChart({ bars, format }: { bars: HBar[]; format: (v: 
               transition={{ duration: 0.9, delay: i * 0.06, ease: "easeOut" }}
             />
           </div>
-          <span className="whitespace-nowrap text-sm text-slate-700">
-            <strong>{format(b.value)}</strong>
-            {b.note && <span className="ml-1">{b.note}</span>}
-          </span>
         </li>
       ))}
     </ul>

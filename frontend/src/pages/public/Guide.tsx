@@ -238,22 +238,18 @@ export default function Guide() {
 
         {/* Honesty */}
         <Section id="honesty" title={t("guide.honestyTitle")}>
-          <GlassCard className="overflow-x-auto bg-white/85">
-            <table className="w-full text-left">
-              <tbody>
-                {arr<Honesty>("honesty").map((h) => (
-                  <tr key={h.what} className="border-b border-leaf-100 last:border-0">
-                    <th scope="row" className="py-3 pr-3 font-semibold text-slate-900">{h.what}</th>
-                    <td className="py-3 pr-3">
-                      <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${h.state === "real" ? "bg-leaf-50 text-leaf-800" : "bg-gold-100 text-gold-700"}`}>
-                        {h.state === "real" ? `✅ ${t("guide.real")}` : `🧪 ${t("guide.sample")}`}
-                      </span>
-                    </td>
-                    <td className="py-3 text-sm text-slate-600">{h.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <GlassCard className="bg-white/90">
+            <ul className="flex flex-col divide-y divide-leaf-100">
+              {arr<Honesty>("honesty").map((h) => (
+                <li key={h.what} className="grid gap-1 py-3 md:grid-cols-[2fr_auto_2fr] md:items-center md:gap-4">
+                  <span className="font-semibold text-slate-900">{h.what}</span>
+                  <span className={`w-fit whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${h.state === "real" ? "bg-leaf-50 text-leaf-800" : "bg-gold-100 text-gold-700"}`}>
+                    {h.state === "real" ? `✅ ${t("guide.real")}` : `🧪 ${t("guide.sample")}`}
+                  </span>
+                  <span className="text-sm text-slate-600">{h.note}</span>
+                </li>
+              ))}
+            </ul>
           </GlassCard>
         </Section>
 
@@ -273,14 +269,6 @@ export default function Guide() {
             <GlassCard className="mt-4 border-gold-300 bg-gold-100/90">
               <h3 className="text-xl text-leaf-900">🧪 {t("guide.exampleTitle")}</h3>
               <p className="mt-1 text-slate-800">{t("guide.example")}</p>
-            </GlassCard>
-          </Reveal>
-          <Reveal>
-            <GlassCard className="mt-4 bg-white/85">
-              <h3 className="text-xl text-leaf-900">🧰 {t("guide.techTitle")}</h3>
-              <ul className="mt-2 grid gap-2 md:grid-cols-2">
-                {arr<string>("tech").map((x) => <li key={x} className="flex gap-2 text-slate-800"><span className="text-leaf-700">•</span>{x}</li>)}
-              </ul>
             </GlassCard>
           </Reveal>
         </Section>

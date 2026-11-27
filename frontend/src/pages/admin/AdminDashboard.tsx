@@ -114,7 +114,7 @@ export default function AdminDashboard() {
           </Reveal>
 
           {/* Map + hotspots */}
-          <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
             <Reveal>
               <GlassCard className="bg-white/80">
                 <h2 className="text-2xl text-leaf-900">🗺️ {t("admin.mapTitle")}</h2>
@@ -161,7 +161,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Crops + land share */}
-          <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
             <Reveal>
               <GlassCard className="h-full bg-white/80">
                 <h2 className="text-2xl text-leaf-900">🌾 {t("admin.cropsTitle")}</h2>
@@ -201,7 +201,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Trend + divisions + advice */}
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Reveal className="lg:col-span-2">
               <GlassCard className="h-full bg-white/80">
                 <h2 className="text-2xl text-leaf-900">📈 {t("admin.trendTitle")}</h2>

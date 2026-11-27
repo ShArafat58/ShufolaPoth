@@ -67,14 +67,14 @@ export default function SolutionScroll() {
   const { t, i18n } = useTranslation();
   const steps = t("landing.solution.steps", { returnObjects: true }) as Step[];
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start center", "end center"] });
   const [active, setActive] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     setActive(Math.min(steps.length - 1, Math.max(0, Math.floor(p * steps.length))));
   });
 
   return (
-    <section className="px-4 py-24 text-white">
+    <section className="px-4 pb-10 pt-20 text-white">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-12 text-center">
           <p className="mb-2 font-semibold uppercase tracking-widest text-gold-300">{t("landing.solution.kicker")}</p>
@@ -85,7 +85,7 @@ export default function SolutionScroll() {
         <div ref={ref} className="hidden gap-12 md:grid md:grid-cols-2">
           <div className="flex flex-col">
             {steps.map((step, i) => (
-              <div key={step.title} className="flex min-h-screen items-center">
+              <div key={step.title} className="flex min-h-[62vh] items-center">
                 <div
                   className={`rounded-2xl border p-6 backdrop-blur-md transition-all duration-500 ${
                     active === i ? "border-gold-300 bg-white/20 shadow-glass" : "border-white/15 bg-white/5 opacity-60"

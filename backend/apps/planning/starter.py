@@ -54,6 +54,9 @@ class SampleData(APIView):
 
     def post(self, request):
         upazila_id = request.user.profile.upazila_id
+        if request.user.profile.is_demo:
+            # The demo officer's upazila already has the seeded demo scenario; keep it intact.
+            return Response({"added": 0, "removed": 0, "detail": "demo_officer"})
         mine = Farmer.objects.filter(upazila_id=upazila_id, is_demo=True, registered_by=request.user)
         if request.data.get("action") == "remove":
             removed = mine.count()

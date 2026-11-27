@@ -71,7 +71,8 @@ class OfficerDashboard(APIView):
                     "high_risk": len(alerts),
                 },
                 "by_source": {k: by_source.get(k, 0) for k in Plan.Source.values},
-                "sample_count": plans.filter(farmer__is_demo=True, farmer__registered_by=request.user).count(),
+                "sample_count": 0 if request.user.profile.is_demo
+                else plans.filter(farmer__is_demo=True, farmer__registered_by=request.user).count(),
                 "crops": crops,
                 "alerts": alerts,
                 "safe": safe,

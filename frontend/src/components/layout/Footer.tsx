@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import LogoBadge from "../ui/LogoBadge";
 
 export default function Footer() {
@@ -17,7 +16,6 @@ export default function Footer() {
         <div className="max-w-md text-sm">
           <p>{t("landing.footer.made")}</p>
           <p className="mt-1 text-white/70">{t("landing.footer.demo")}</p>
-          <Link to="/guide" className="mt-2 inline-block font-semibold text-gold-300 underline underline-offset-2">📖 {t("nav.guide")}</Link>
         </div>
       </div>
     </footer>

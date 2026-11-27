@@ -42,14 +42,14 @@ export default function DashboardLayout({
             <LogoBadge size="sm" />
             <span className="font-display text-xl">{t("app.name")}</span>
           </Link>
-          <nav aria-label={t("dash.nav")} className="order-3 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
+          <nav aria-label={t("dash.nav")} className="order-3 flex w-full gap-1 sm:order-none sm:w-auto">
             {tabs.map((tab) => (
               <NavLink
                 key={tab.to}
                 to={tab.to}
                 end
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full px-4 py-2.5 text-base font-bold transition ${
+                  `flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full px-2 py-2.5 text-sm font-bold transition sm:flex-none sm:px-4 sm:text-base ${
                     isActive ? "bg-white text-leaf-900 shadow" : "text-white/90 hover:bg-white/15"
                   }`
                 }
