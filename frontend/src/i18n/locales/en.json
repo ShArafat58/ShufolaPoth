@@ -28,7 +28,8 @@
   "nav": {
     "admin": "Admin",
     "home": "Home",
-    "skip": "Skip to main content"
+    "skip": "Skip to main content",
+    "guide": "Project guide"
   },
   "landing": {
     "eyebrow": "AI crop planning for Bangladeshi farmers",
@@ -280,17 +281,20 @@
   },
   "dash": {
     "nav": "Dashboard menu",
-    "logout": "Log out"
+    "logout": "Log out",
+    "back": "Back"
   },
   "officer": {
     "tabs": {
       "dashboard": "Dashboard",
-      "farmers": "Farmers"
+      "farmers": "Farmers",
+      "survey": "Survey",
+      "advice": "Advice"
     },
     "morning": "Good morning, {{name}}",
     "afternoon": "Good afternoon, {{name}}",
     "evening": "Good evening, {{name}}",
-    "seasonLine": "{{season}} season, {{year}} — your upazila this season",
+    "seasonLine": "{{season}}, {{year}} — your upazila this season",
     "stat": {
       "farmers": "Farmers reported",
       "bigha": "Bigha planned",
@@ -318,13 +322,13 @@
     },
     "farmersTitle": "Farmers in my upazila",
     "farmersSubtitle": "Everyone who sent a plan this season.",
-    "search": "Search",
-    "searchPh": "Name or village",
+    "search": "Search by farmer name",
+    "searchPh": "e.g. Rahim",
     "cropFilter": "Crop",
     "allCrops": "All crops",
     "riskFilter": "Risk",
     "allRisks": "All risks",
-    "count": "{{n}} found",
+    "count": "{{n}} plans this season",
     "noMatch": "No one found",
     "noMatchDesc": "Try another word or filter.",
     "col": {
@@ -334,6 +338,490 @@
       "source": "Reported by",
       "date": "Date",
       "risk": "Risk"
-    }
+    },
+    "toBalance": "Balance plan & send advice",
+    "shareTitle": "Land by crop",
+    "shareHint": "Share of all planned land in the upazila. Hover a slice to see its share.",
+    "totalBigha": "total bigha",
+    "villageFilter": "Village",
+    "allVillages": "All villages",
+    "clearFilters": "Clear filters"
+  },
+  "survey": {
+    "title": "Field survey",
+    "subtitle": "Speak in the field; AI splits it into each farmer's plan. You check it and save.",
+    "step1": "1. Speak",
+    "step2": "2. Check the text",
+    "step3": "3. Check and save",
+    "record": "Start recording",
+    "stop": "Stop recording",
+    "listening": "Listening…",
+    "transcribing": "Turning speech into text…",
+    "tapToSpeak": "Tap the mic and speak",
+    "tooShort": "The recording is too short. Please try again.",
+    "micDenied": "Could not use the microphone. Allow it in the browser, or type instead.",
+    "noMic": "This browser cannot record. Type in the box instead.",
+    "example": "e.g. “Rahim Mia, Purbapara, two bigha potato. Karim Sheikh one and a half bigha maize.”",
+    "textLabel": "Survey text (fix it if needed)",
+    "textPh": "Your words appear here, or type them…",
+    "organise": "Organise with AI",
+    "useSample": "Sample text",
+    "manual": "Fill by hand",
+    "sample": "রহিম মিয়া, পূর্বপাড়া, দুই বিঘা আলু, সেচ আছে। করিম শেখ, দক্ষিণপাড়া, দেড় বিঘা ভুট্টা। সালমা বেগম পঞ্চাশ শতক জমিতে সরিষা লাগাবেন।",
+    "voiceFailed": "Could not turn the speech into text. Type it or try again.",
+    "aiDown": "AI is busy. Please fill the rows by hand.",
+    "nothingFound": "No farmer name, crop and land size found in this text. For each farmer, say: “name, village, how many bigha, which crop”. Or tap “Fill by hand”.",
+    "aiNote": "Organised by AI, check before saving",
+    "entry": "Farmer {{n}}",
+    "remove": "Remove farmer {{n}}",
+    "removeShort": "Remove",
+    "pickCrop": "Choose crop",
+    "areaBigha": "Land (bigha)",
+    "addRow": "Add another",
+    "save": "Save ({{n}} farmers)",
+    "saved": "✅ Saved {{n}} farmer plans in {{area}}. They now count in the dashboard crowd meter and farmer list.",
+    "needName": "Enter the farmer's name.",
+    "needCrop": "Choose a crop.",
+    "needArea": "Enter the land (0.01–1000 bigha).",
+    "farmerName": "Farmer's name",
+    "step3Hint": "Each farmer's name, land and crop is on its own card. Check them, fix any mistake, then save.",
+    "forArea": "This survey goes to: {{area}}",
+    "seeFarmers": "Farmer list →",
+    "seeDashboard": "Dashboard →",
+    "goAdvice": "Is this advice for farmers? Open it in Send advice",
+    "notAdvice": "A survey collects farmers' plans. To send advice to farmers:"
+  },
+  "advice2": {
+    "title": "Send advice",
+    "subtitle": "See which crops are crowded, write or speak a short note. AI turns it into a clear message; you check it and send. Farmers see it on their result page.",
+    "area": "Only farmers of {{area}} will get it",
+    "balanceTitle": "Balance plan",
+    "balanceHint": "For crops planted above demand: how many bigha to move, and to which crops.",
+    "noExcess": "No crop is crowded now",
+    "noExcessDesc": "Every crop is within demand. You can still send a general message below.",
+    "noDemand": "No demand data",
+    "excess": "about {{bigha}} bigha too much",
+    "moveTo": "Move to:",
+    "perFarmer": "Per farmer ({{n}})",
+    "writeForCrop": "Write to {{crop}} farmers",
+    "balanceNote": "{{crop}} is planted about {{bigha}} bigha above demand this season. If we move some land to {{moves}}, the price risk goes down for everyone.",
+    "otherCrops": "other crops",
+    "composeTitle": "Write the message",
+    "who": "Who gets it?",
+    "target": {
+      "all": "👥 All farmers in the upazila",
+      "crop": "🌾 Farmers of one crop",
+      "farmer": "👤 One farmer"
+    },
+    "pickFarmer": "Choose farmer",
+    "pickTarget": "Choose who gets it.",
+    "recipients": "📍 {{area}} · {{n}} farmers will get this",
+    "noteLabel": "Your main point (short)",
+    "notePh": "e.g. Plant a little less potato, cold storage is short. Think about maize or pumpkin.",
+    "speak": "Speak",
+    "hideMic": "Hide mic",
+    "polish": "Polish with AI",
+    "asIs": "Send my own words",
+    "preview": "What farmers will see (edit if needed)",
+    "byAi": "Polished by AI",
+    "yourWords": "Your words",
+    "english": "English version (shown in English mode)",
+    "send": "Send ({{n}} farmers)",
+    "confirm": "Sure? Tap again — goes to {{n}} farmers",
+    "sent": "✅ Sent to {{n}} farmers in {{area}}. They see it on their result page; their answers appear below.",
+    "historyTitle": "Sent messages",
+    "noHistory": "No messages sent yet",
+    "sentTo": "sent to {{n}}"
+  },
+  "advisory": {
+    "officer": "Agriculture officer",
+    "accept": "I will follow",
+    "later": "Think later",
+    "accepted": "You said you will follow",
+    "declined": "You will think later"
+  },
+  "starter": {
+    "title": "Get started",
+    "subtitle": "No plans from your upazila yet. Data can come in three ways:",
+    "shareTitle": "Send farmers a link",
+    "shareDesc": "The link has your upazila already chosen. Farmers only add name, crop and land.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "shareText": "ShufolaPoth: know before you sow which crops are crowded this season. Farmers of {{area}}, add your plan here: {{link}}",
+    "surveyTitle": "Do a field survey",
+    "surveyDesc": "At a courtyard meeting or in the field, speak and record many farmers at once.",
+    "surveyBtn": "Start survey",
+    "sampleTitle": "Try with sample data",
+    "sampleDesc": "Add 12 sample farmers to see how the app works. They carry a 🧪 mark everywhere and can be removed in one click.",
+    "sampleBtn": "Add sample farmers",
+    "sampleOn": "Showing {{n}} sample farmers (not real).",
+    "sampleRemove": "Remove samples",
+    "marketTitle": "National market this season",
+    "marketDesc": "Real data with news sources. Until local data comes in, farmers get results on this basis too.",
+    "sampleMark": "Sample / demo data"
+  },
+  "admin": {
+    "tabs": {
+      "dashboard": "Dashboard",
+      "officers": "Officers",
+      "demand": "Demand"
+    },
+    "country": "Bangladesh",
+    "title": "National dashboard",
+    "kpi": {
+      "farmers": "Farmers",
+      "bigha": "Bigha planned",
+      "upazilas": "Active upazilas",
+      "officers": "Officers",
+      "hot": "Crowded upazilas",
+      "messages": "Advice sent"
+    },
+    "todoTitle": "What to do today",
+    "todo": {
+      "hot": "{{n}} upazilas have a crowded crop",
+      "noHot": "No upazila is badly crowded",
+      "hotDesc": "Check the list below and ask the officer there to send advice.",
+      "demand": "{{n}} active upazilas have no demand data",
+      "demandDesc": "Enter the upazila office's targets so the meter uses local numbers.",
+      "demandBtn": "Enter demand",
+      "idle": "{{n}} officers have not surveyed or advised yet",
+      "idleDesc": "Contact them and help them start.",
+      "idleBtn": "See officers"
+    },
+    "mapTitle": "Country map",
+    "mapHint": "Each circle is a district. Bigger = more farmers. Red = a crowded crop in one of its upazilas. Tap a circle for details.",
+    "mapDetail": "{{farmers}} farmers · {{bigha}} bigha · {{upazilas}} upazilas",
+    "legend": {
+      "high": "Crowded",
+      "mid": "Careful",
+      "low": "Fine"
+    },
+    "hotTitle": "Needs attention now",
+    "hotHint": "Which crop is planted above demand, and where.",
+    "cropsTitle": "Bigha per crop, whole country",
+    "cropsHint": "Red = crowded somewhere, 🚨 = in how many upazilas. Other colours: national market risk.",
+    "shareHint": "Share of all planned land in the country.",
+    "trendTitle": "New plans per day",
+    "trendHint": "Plans received in the last 14 days. Hover a point.",
+    "plansN": "{{n}} plans",
+    "adviceTitle": "Advice results",
+    "adviceHint": "How farmers answer officers' advice.",
+    "advice": {
+      "sent": "Sent",
+      "accepted": "Will follow",
+      "declined": "Think later"
+    },
+    "sources": "Data sources",
+    "divTitle": "By division",
+    "divHint": "Farmers per division, and how many upazilas are crowded.",
+    "farmersN": "{{n}} farmers",
+    "divNote": "{{up}} upazilas, 🚨 {{hot}}",
+    "officersTitle": "Agriculture officers",
+    "officersHint": "Who works where, farmers in their area, surveys and advice.",
+    "noOfficers": "No officers yet",
+    "status": {
+      "active": "Active",
+      "watching": "Only watching",
+      "idle": "Not started"
+    },
+    "col": {
+      "farmers": "Farmers in area",
+      "surveyed": "Surveyed",
+      "messages": "Advice"
+    },
+    "lastActive": "Last active: {{date}}",
+    "demandTitle": "Upazila demand",
+    "demandHint": "Choose an upazila and enter each crop's seasonal demand (tonnes), from the upazila agriculture office's targets or last year's figures. The crowd meter will use these numbers.",
+    "plannedLine": "Planted now: {{bigha}} bigha ≈ {{tonnes}} t",
+    "demandTonnes": "Demand (tonnes)",
+    "demandSource": "Source",
+    "demandSourcePh": "e.g. Upazila agriculture office, Rabi 2026-27 target",
+    "demandNote": "Empty boxes keep the old figure. The demo admin cannot delete data.",
+    "demandSave": "Save demand",
+    "demandSaved": "✅ Saved demand for {{n}} crops. The meter now uses these numbers.",
+    "badge": "Admin",
+    "seasonLine": "{{season}}, {{year}} — the whole country this season"
+  },
+  "adminLogin": {
+    "title": "Admin",
+    "subtitle": "The whole-country picture, officers and demand data.",
+    "judgeTitle": "For judges",
+    "judgeDesc": "Enter as the demo admin in one click, no password. The demo admin cannot delete anything.",
+    "demoBtn": "Enter as demo admin",
+    "notAdmin": "This account is not an admin. Officers, please use the officer login.",
+    "fill": "Enter username and password."
+  },
+  "guide": {
+    "nav": "Project guide",
+    "kicker": "The whole project at a glance",
+    "title": "ShufolaPoth: what, why and how",
+    "lead": "Every season, Bangladeshi farmers plant more of last year's high-price crop. Supply overshoots demand, prices crash, farmers lose. ShufolaPoth shows before sowing which crops are getting crowded and which still have room.",
+    "jump": {
+      "problem": "Problem",
+      "data": "Data",
+      "solution": "Solution",
+      "roles": "Three roles",
+      "flow": "How it flows",
+      "ai": "AI",
+      "honesty": "Data honesty",
+      "impact": "Impact"
+    },
+    "problemTitle": "The problem: a price cycle",
+    "problemLead": "This is not a weather problem, it is a decision problem. Everyone decides alone but looks at the same signal, so everyone runs to the same crop.",
+    "cycle": [
+      "Good price last year",
+      "Everyone plants the same crop",
+      "Supply above demand",
+      "Price below cost",
+      "Losses, next year another crop gets crowded"
+    ],
+    "stats": [
+      {
+        "value": "11.5 million t",
+        "label": "Potato output in 2024-25, against a demand of about 9 million t",
+        "source": "The Daily Star",
+        "url": "https://www.thedailystar.net/news/bangladesh/agriculture/news/potato-farmers-stare-losses-prices-dip-4111026"
+      },
+      {
+        "value": "5,375 ha",
+        "label": "Extra potato land planted in Bogura in 2025, above the target",
+        "source": "Dhaka Tribune",
+        "url": "https://www.dhakatribune.com/bangladesh/nation/407445/bogra-farmers-suffer-losses-as-potato-prices-fall"
+      },
+      {
+        "value": "1/3",
+        "label": "Where brinjal's field price fell within one week at peak season",
+        "source": "The Daily Star",
+        "url": "https://www.thedailystar.net/business/news/vegetable-growers-left-the-lurch-2029069"
+      }
+    ],
+    "dataTitle": "Surplus on one side, shortage on the other",
+    "dataLead": "The same country grows far too much of some crops and imports others. Putting land in the right crop eases both.",
+    "chartUnit": "lakh tonnes",
+    "supply": "Grown in Bangladesh",
+    "demand": "National demand",
+    "chartRows": [
+      {
+        "crop": "potato",
+        "name": "Potato",
+        "supply": 115,
+        "demand": 90
+      },
+      {
+        "crop": "onion",
+        "name": "Onion",
+        "supply": 42.6,
+        "demand": 35.5
+      },
+      {
+        "crop": "maize",
+        "name": "Maize",
+        "supply": 53,
+        "demand": 70
+      },
+      {
+        "crop": "wheat",
+        "name": "Wheat",
+        "supply": 10,
+        "demand": 70
+      },
+      {
+        "crop": "lentil",
+        "name": "Pulses (all)",
+        "supply": 9.4,
+        "demand": 25
+      }
+    ],
+    "chartNote": "Sources: The Daily Star, BSS, The Business Standard, Dhaka Tribune, FAO GIEWS (each figure is linked in the app's national market section). Onion is the 2025-26 target; demand taken as the middle of 3.5–3.6 million t.",
+    "solutionTitle": "The solution: know before you sow",
+    "solution": [
+      {
+        "icon": "🧭",
+        "title": "Know first",
+        "text": "Before buying seed, the farmer sees what share of local demand is already being planted."
+      },
+      {
+        "icon": "👥",
+        "title": "Everyone's plans in one place",
+        "text": "Farmers, officer forms and voice surveys feed one crowd meter."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Balancing advice",
+        "text": "The app works out how many bigha should move from which crop to which; the officer sends it to farmers."
+      }
+    ],
+    "rolesTitle": "Three roles, three jobs",
+    "rolesLead": "Farm information in Bangladesh already flows this way: farmers in the field, Sub-Assistant Agriculture Officers (SAAO) in the union, oversight at district and national level.",
+    "roles": [
+      {
+        "key": "farmer",
+        "icon": "👨‍🌾",
+        "title": "Farmer",
+        "why": "The decision and the loss are theirs, so the path is the simplest: no login, no phone number.",
+        "can": [
+          "Send a plan in 3 steps",
+          "Crowd meter: red / yellow / green",
+          "Safer crops for their land",
+          "Plain-language AI advice, 🔊 read aloud",
+          "See officer messages and answer “I will follow / think later”"
+        ],
+        "cannot": "See or change anyone else's data",
+        "cta": "Try as farmer",
+        "to": "/farmer"
+      },
+      {
+        "key": "officer",
+        "icon": "👨‍💼",
+        "title": "Agriculture officer",
+        "why": "Many farmers do not use smartphones. Officers enter data for them in the field and carry advice back.",
+        "can": [
+          "Dashboard and charts for their own upazila",
+          "🎙️ Voice survey; AI makes a per-farmer list",
+          "Balance plan: how many bigha to move where",
+          "Short note → AI-polished message → all / one crop / one farmer",
+          "Share the farmer link on WhatsApp"
+        ],
+        "cannot": "See another upazila or message its farmers",
+        "cta": "Demo officer",
+        "to": "/officer/login"
+      },
+      {
+        "key": "admin",
+        "icon": "🛡️",
+        "title": "Admin",
+        "why": "Without someone watching where risk grows and which officers lag behind, the system does not work.",
+        "can": [
+          "Crowded districts on a Bangladesh map",
+          "Charts by crop, division and day",
+          "A daily to-do list",
+          "Officer activity",
+          "Enter real upazila demand (tonnes) so the meter uses local numbers"
+        ],
+        "cannot": "Delete any data (the demo admin is safe)",
+        "cta": "Demo admin",
+        "to": "/admin/login"
+      }
+    ],
+    "canLabel": "Can",
+    "cannotLabel": "Cannot",
+    "flowTitle": "How it all flows",
+    "flow": [
+      {
+        "who": "Farmer",
+        "text": "Sends a plan: “2 bigha potato”"
+      },
+      {
+        "who": "App",
+        "text": "Adds up all plans in the upazila, compares with demand, shows the crowd meter"
+      },
+      {
+        "who": "App",
+        "text": "Suggests safer crops for their land and water, plus AI advice"
+      },
+      {
+        "who": "Officer",
+        "text": "Sees the red alert, adds more farmers through surveys"
+      },
+      {
+        "who": "Officer",
+        "text": "Checks the balance plan and sends advice"
+      },
+      {
+        "who": "Farmer",
+        "text": "Gets the message, taps “I will follow”, changes the plan"
+      },
+      {
+        "who": "Admin",
+        "text": "Watches the national map for falling crowding, enters real demand"
+      }
+    ],
+    "aiTitle": "Where AI is used, and where it is not",
+    "aiLead": "AI does not make the decision. Code does the maths; AI only turns people's words into data and data into people's words.",
+    "ai": [
+      {
+        "icon": "🎙️",
+        "title": "Speech to text",
+        "text": "Groq Whisper turns Bangla speech into text."
+      },
+      {
+        "icon": "🧩",
+        "title": "Text to a list",
+        "text": "AI pulls names, crops and land from survey notes; converts shatak/katha/acre to bigha."
+      },
+      {
+        "icon": "💬",
+        "title": "Data to advice",
+        "text": "Explains a farmer's result in plain language, with reasons."
+      },
+      {
+        "icon": "✍️",
+        "title": "Officer note to message",
+        "text": "Turns a short note into a clear, polite message, with an English version."
+      }
+    ],
+    "guardsTitle": "Guards against mistakes",
+    "guards": [
+      "Number guard: if AI writes a number that is not in the data, its text is rejected",
+      "Works without AI: rule-based advice and a rule-based survey parser",
+      "Officers review and edit before sending, and confirm with a second tap",
+      "Several free AI services tried in turn: Groq → Gemini → OpenRouter, with an answer cache"
+    ],
+    "honestyTitle": "What is real, what is a sample",
+    "honesty": [
+      {
+        "what": "National production, demand, price news",
+        "state": "real",
+        "note": "each with a news link"
+      },
+      {
+        "what": "8 divisions, 64 districts, 495 upazilas",
+        "state": "real",
+        "note": "nuhil/bangladesh-geocode (MIT)"
+      },
+      {
+        "what": "Plans you submit",
+        "state": "real",
+        "note": "counted as entered"
+      },
+      {
+        "what": "Farmers and demand of 4 demo upazilas",
+        "state": "sample",
+        "note": "marked 🧪; replaced when the admin enters real demand"
+      },
+      {
+        "what": "An officer's “sample farmers”",
+        "state": "sample",
+        "note": "marked 🧪; removed in one click"
+      }
+    ],
+    "real": "Real",
+    "sample": "Sample",
+    "impactTitle": "Who gains what",
+    "impact": [
+      {
+        "who": "Farmers",
+        "text": "Know before prices fall, so less seed, fertiliser and labour money is put at risk."
+      },
+      {
+        "who": "Officers",
+        "text": "The whole upazila on one screen instead of paper and guesswork; one message reaches hundreds."
+      },
+      {
+        "who": "The country",
+        "text": "Land moving to shortage crops (wheat, maize, pulses, oilseeds) cuts imports; less surplus means less waste."
+      }
+    ],
+    "exampleTitle": "An example (demo numbers)",
+    "example": "In Shibganj, potato is planted at about 143% of demand. The app finds that moving about 6.9 bigha to maize brings potato near demand, and maize still has room. The officer can send this advice to the 14 potato farmers in one click.",
+    "techTitle": "Built with",
+    "tech": [
+      "React + TypeScript + Tailwind, animation with Motion",
+      "Django REST + JWT, Postgres (Neon)",
+      "Groq (Whisper + LLM), Gemini, OpenRouter: all on free tiers",
+      "Bangla first, English in one tap; big buttons, clear colours, screen-reader labels"
+    ],
+    "ctaTitle": "Try it yourself",
+    "ctaLead": "No password needed. The demo buttons open everything."
   }
 }

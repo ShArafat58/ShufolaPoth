@@ -14,3 +14,7 @@
 ## Crop icons
 - Microsoft Fluent Emoji (3D) — https://github.com/microsoft/fluentui-emoji — MIT licence.
   Used in `frontend/public/icons/crops/`. Pumpkin icon edited (face removed). Resized to 128px.
+
+
+## Map
+- Bangladesh outline: Natural Earth 1:50m Admin 0 countries (public domain), https://www.naturalearthdata.com/ — simplified to an SVG path in `frontend/src/components/charts/bdOutline.ts`.

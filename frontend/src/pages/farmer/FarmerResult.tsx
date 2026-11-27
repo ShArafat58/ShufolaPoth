@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import CrowdGauge from "../../components/charts/CrowdGauge";
+import AdvisoryList from "../../components/farmer/AdvisoryList";
 import AiAdviceCard from "../../components/farmer/AiAdviceCard";
 import AppHeader from "../../components/layout/AppHeader";
 import ResponsiveBackground from "../../components/layout/ResponsiveBackground";
@@ -224,13 +225,7 @@ function ResultBody({
           {data.advisories.length === 0 ? (
             <EmptyState icon="📩" title={t("farmerResult.advEmpty")} description={t("farmerResult.advEmptyDesc")} />
           ) : (
-            <ul className="flex flex-col gap-3">
-              {data.advisories.map((a) => (
-                <li key={a.id} className="rounded-xl border border-leaf-100 bg-white/90 p-4 text-slate-800">
-                  {lang === "bn" ? a.reason_bn : a.reason_en || a.reason_bn}
-                </li>
-              ))}
-            </ul>
+            <AdvisoryList farmerId={farmerId} items={data.advisories} />
           )}
         </GlassCard>
       </Reveal>

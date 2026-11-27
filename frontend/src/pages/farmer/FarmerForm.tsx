@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import ChoiceTile from "../../components/forms/ChoiceTile";
 import LocationSelect, { EMPTY_LOCATION, type Location } from "../../components/forms/LocationSelect";
 import AppHeader from "../../components/layout/AppHeader";
@@ -45,7 +45,12 @@ export default function FarmerForm() {
 
   const [name, setName] = useState("");
   const [village, setVillage] = useState("");
-  const [location, setLocation] = useState<Location>(EMPTY_LOCATION);
+  const [params] = useSearchParams();
+  // A link shared by an officer can carry the upazila: /farmer?dv=2&d=14&u=133
+  const [location, setLocation] = useState<Location>(() => {
+    const id = (k: string) => (Number(params.get(k)) > 0 ? Number(params.get(k)) : null);
+    return id("u") ? { divisionId: id("dv"), districtId: id("d"), upazilaId: id("u") } : EMPTY_LOCATION;
+  });
   const upazilaId = location.upazilaId;
   const [cropCode, setCropCode] = useState("");
   const [area, setArea] = useState(1);

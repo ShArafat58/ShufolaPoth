@@ -9,7 +9,7 @@ type Step = { title: string; desc: string };
 
 function PhoneFrame({ step }: { step: number }) {
   return (
-    <div className="relative mx-auto h-[440px] w-[240px] rounded-[2.5rem] border-[10px] border-leaf-900 bg-white shadow-2xl">
+    <div className="relative mx-auto h-[440px] w-[240px] rounded-[2.5rem] border-[10px] border-leaf-900 bg-white shadow-2xl lg:h-[min(540px,66vh)] lg:w-[min(290px,35.5vh)]">
       <div className="absolute left-1/2 top-2 h-4 w-20 -translate-x-1/2 rounded-full bg-leaf-900" />
       <div className="h-full overflow-hidden rounded-[1.8rem] pt-6">
         <AnimatePresence mode="wait">
@@ -67,7 +67,7 @@ export default function SolutionScroll() {
   const { t, i18n } = useTranslation();
   const steps = t("landing.solution.steps", { returnObjects: true }) as Step[];
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start center", "end center"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     setActive(Math.min(steps.length - 1, Math.max(0, Math.floor(p * steps.length))));
@@ -85,7 +85,7 @@ export default function SolutionScroll() {
         <div ref={ref} className="hidden gap-12 md:grid md:grid-cols-2">
           <div className="flex flex-col">
             {steps.map((step, i) => (
-              <div key={step.title} className="flex min-h-[70vh] items-center">
+              <div key={step.title} className="flex min-h-screen items-center">
                 <div
                   className={`rounded-2xl border p-6 backdrop-blur-md transition-all duration-500 ${
                     active === i ? "border-gold-300 bg-white/20 shadow-glass" : "border-white/15 bg-white/5 opacity-60"
@@ -101,7 +101,7 @@ export default function SolutionScroll() {
             ))}
           </div>
           <div className="relative">
-            <div className="sticky top-[calc(50vh-260px)]">
+            <div className="sticky top-0 flex h-screen flex-col items-center justify-center">
               <PhoneFrame step={active} />
               <ScrollCue active={active} total={steps.length} />
             </div>

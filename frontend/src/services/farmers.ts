@@ -16,3 +16,7 @@ export async function getFarmerSummary(farmerId: string): Promise<FarmerSummary>
 export async function getFarmerAdvice(farmerId: string, lang: "bn" | "en"): Promise<FarmerAdvice> {
   return (await api.get<FarmerAdvice>(`/farmers/${farmerId}/advice/`, { params: { lang } })).data;
 }
+
+export async function answerAdvisory(farmerId: string, advisoryId: number, status: "accepted" | "declined") {
+  return (await api.post<{ id: number; status: string }>(`/farmers/${farmerId}/advisories/${advisoryId}/`, { status })).data;
+}

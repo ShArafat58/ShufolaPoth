@@ -27,7 +27,8 @@ class ProfileSerializer(serializers.ModelSerializer):
             "id": u.id,
             "name_bn": u.name_bn,
             "name_en": u.name_en,
-            "district": {"name_bn": u.district.name_bn, "name_en": u.district.name_en},
+            "district": {"id": u.district_id, "name_bn": u.district.name_bn, "name_en": u.district.name_en},
+            "division_id": u.district.division_id,
         }
 
 

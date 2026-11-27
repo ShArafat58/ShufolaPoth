@@ -47,11 +47,12 @@ export type NationalSignal = {
 
 export type Advisory = {
   id: number;
-  from_crop: string;
-  to_crop: string;
-  area_bigha: number;
-  reason_bn: string;
-  reason_en: string;
+  from_crop: string | null;
+  to_crop: string | null;
+  area_bigha: number | null;
+  message_bn: string;
+  message_en: string;
+  officer: string;
   status: "sent" | "accepted" | "declined";
   created_at: string;
 };
@@ -103,7 +104,7 @@ export type SessionUser = {
   full_name: string;
   role: Role;
   is_demo: boolean;
-  upazila: { id: number; name_bn: string; name_en: string; district: { name_bn: string; name_en: string } } | null;
+  upazila: { id: number; name_bn: string; name_en: string; division_id: number; district: { id: number; name_bn: string; name_en: string } } | null;
 };
 
 export type Session = { access: string; refresh: string; user: SessionUser };
@@ -131,10 +132,77 @@ export type OfficerDashboardData = {
   demo_area: boolean;
   totals: { farmers: number; plans: number; bigha: number; crops: number; high_risk: number };
   by_source: Record<PlanSource, number>;
+  sample_count: number;
   crops: CropCrowd[];
   alerts: CropCrowd[];
   safe: CropCrowd[];
   recent: OfficerPlanRow[];
 };
 
-export type OfficerFarmersData = { season: string; year: number; count: number; results: OfficerPlanRow[] };
+export type OfficerFarmersData = { season: string; year: number; count: number; results: OfficerPlanRow[]; villages: string[] };
+
+export type AdviceTarget = { type: "all" | "crop" | "farmer"; crop_code?: string; farmer_id?: string | null };
+
+export type BalanceItem = {
+  crop_code: string;
+  name_bn: string;
+  name_en: string;
+  ratio: number | null;
+  basis: string;
+  planned_bigha: number;
+  excess_bigha: number;
+  moves: { crop_code: string; name_bn: string; name_en: string; bigha: number }[];
+  farmers: { farmer_id: string; name: string; village: string; area_bigha: number; suggest_bigha: number }[];
+};
+
+export type AdviceHistoryItem = {
+  batch: string | null;
+  message_bn: string;
+  message_en: string;
+  from_crop: string | null;
+  to_crop: string | null;
+  total: number;
+  accepted: number;
+  declined: number;
+  created_at: string | null;
+};
+
+export type MarketItem = {
+  crop_code: string;
+  name_bn: string;
+  name_en: string;
+  risk: Risk;
+  reason_bn: string;
+  reason_en: string;
+  source: string;
+  url: string;
+};
+
+export type AdminOverview = {
+  season: string;
+  year: number;
+  totals: { farmers: number; plans: number; bigha: number; upazilas: number; officers: number; hot_upazilas: number };
+  crops: { crop_code: string; name_bn: string; name_en: string; bigha: number; farmers: number; national_risk: Risk; hot_upazilas: number }[];
+  hotspots: {
+    upazila_id: number; upazila_bn: string; upazila_en: string; district_bn: string; district_en: string;
+    crop_code: string; crop_bn: string; crop_en: string; ratio: number | null; share: number; planned_bigha: number; farmers: number;
+  }[];
+  map: { id: number; name_bn: string; name_en: string; lat: number; lng: number; farmers: number; bigha: number; upazilas: number; risk: Risk }[];
+  divisions: { name_bn: string; name_en: string; farmers: number; upazilas: number; hot_upazilas: number }[];
+  trend: { day: string; plans: number }[];
+  advice: { sent: number; accepted: number; declined: number };
+  by_source: Record<PlanSource, number>;
+  all_districts: [number, number][];
+  active_without_demand: number;
+  idle_officers: number;
+};
+
+export type AdminOfficer = {
+  username: string; full_name: string; is_demo: boolean; upazila_bn: string; upazila_en: string; district_bn: string; district_en: string;
+  farmers: number; surveyed: number; messages: number; last_active: string; joined: string;
+};
+
+export type DemandItem = {
+  crop_code: string; name_bn: string; name_en: string; yield_ton_per_bigha: number; demand_tonnes: number | null; source: string;
+  planned_bigha: number; planned_tonnes: number; risk: Risk; basis: string;
+};

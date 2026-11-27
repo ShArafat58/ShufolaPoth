@@ -71,6 +71,7 @@ class OfficerDashboard(APIView):
                     "high_risk": len(alerts),
                 },
                 "by_source": {k: by_source.get(k, 0) for k in Plan.Source.values},
+                "sample_count": plans.filter(farmer__is_demo=True, farmer__registered_by=request.user).count(),
                 "crops": crops,
                 "alerts": alerts,
                 "safe": safe,
@@ -92,6 +93,9 @@ class OfficerFarmers(APIView):
         q = request.query_params.get("q", "").strip()
         if q:
             plans = plans.filter(Q(farmer__name__icontains=q) | Q(farmer__village__icontains=q))
+        village = request.query_params.get("village", "").strip()
+        if village:
+            plans = plans.filter(farmer__village=village)
         crop = request.query_params.get("crop", "")
         if crop:
             plans = plans.filter(crop__code=crop)
@@ -99,4 +103,7 @@ class OfficerFarmers(APIView):
         risk = request.query_params.get("risk", "")
         if risk:
             rows = [r for r in rows if r["risk"] == risk]
-        return Response({"season": season, "year": year, "count": len(rows), "results": rows})
+        villages = sorted(
+            set(latest_plans(upazila_id, season, year).exclude(farmer__village="").values_list("farmer__village", flat=True))
+        )
+        return Response({"season": season, "year": year, "count": len(rows), "results": rows, "villages": villages})

@@ -38,3 +38,50 @@ def farmer_advice_messages(facts: dict, lang: str) -> list[dict]:
         {"role": "system", "content": FARMER_ADVICE_SYSTEM[lang]},
         {"role": "user", "content": "Facts (JSON):\n" + json.dumps(facts, ensure_ascii=False, sort_keys=True)},
     ]
+
+
+SURVEY_PARSE_SYSTEM = (
+    "You turn a Bangladeshi agriculture officer's spoken field notes (Bangla, sometimes mixed with English) into data.\n"
+    "Return JSON only: {\"entries\": [{\"name\": str, \"village\": str, \"crop_code\": str, \"area_bigha\": number, "
+    "\"land_type\": \"high\"|\"medium\"|\"low\"|\"\", \"has_irrigation\": true|false|null}]}.\n"
+    "Rules:\n"
+    "- One entry per farmer and crop. If one farmer names two crops, make two entries.\n"
+    "- crop_code must be one of the allowed codes given below; match Bangla names and common spellings. If no crop matches, skip the entry.\n"
+    "- Convert land to bigha: 1 bigha = 33 shatak (শতক/শতাংশ/ডেসিমেল) = 20 katha (কাঠা); 1 acre (একর) = 3 bigha. "
+    "Bangla number words: আধা=0.5, দেড়=1.5, আড়াই=2.5, সাড়ে তিন=3.5. Round to 2 decimals.\n"
+    "- Keep names exactly as spoken, in Bangla script. Village empty if not said.\n"
+    "- land_type: উঁচু=high, মাঝারি=medium, নিচু=low, else \"\". has_irrigation: true only if সেচ আছে, false if সেচ নেই, else null.\n"
+    "- Never invent a farmer, crop or number that is not in the text."
+)
+
+
+def survey_parse_messages(text: str, crops: list[dict]) -> list[dict]:
+    allowed = ", ".join(f'{c["code"]} ({c["name_bn"]} / {c["name_en"]})' for c in crops)
+    return [
+        {"role": "system", "content": SURVEY_PARSE_SYSTEM + "\nAllowed crops: " + allowed},
+        {"role": "user", "content": text},
+    ]
+
+
+OFFICER_MESSAGE_SYSTEM = (
+    "You help a Bangladeshi Sub-Assistant Agriculture Officer write a short message to farmers in their upazila.\n"
+    "The officer gives a rough note (maybe spoken, with small spelling mistakes) and some facts as JSON.\n"
+    "Write the message the officer would send: warm, respectful, simple spoken Bangla (address farmers as \"প্রিয় কৃষক ভাই ও বোনেরা\" "
+    "for a group, or by name for one farmer), 3-5 sentences, plain text, no markdown, no lists.\n"
+    "Keep the officer's meaning exactly. You may add one short reason from the facts. Do not invent numbers, prices or promises; "
+    "use only numbers that appear in the note or the facts. Write Bangla numbers in Bangla digits.\n"
+    "Meaning of the facts: planted_percent_of_demand = how much of the local demand farmers are planting "
+    "(above 100 = too much, below 100 = room left). It is NOT the demand itself. Mention it only for the crop the note talks about.\n"
+    "The note may come from speech-to-text and contain wrong words. Fix obvious crop-name mistakes (e.g. আলো -> আলু, চাশ -> চাষ) "
+    "using the crop list in the facts. If a part of the note is still unclear, leave that part out; never guess what the officer meant.\n"
+    "Do not mention crops the note does not mention, except one safer crop from safe_crops if the note asks farmers to switch.\n"
+    "End with an offer to talk: the officer's name and that farmers can contact the upazila agriculture office.\n"
+    "Return JSON only: {\"message_bn\": str, \"message_en\": str} where message_en is a faithful plain-English version."
+)
+
+
+def officer_message_messages(note: str, facts: dict) -> list[dict]:
+    return [
+        {"role": "system", "content": OFFICER_MESSAGE_SYSTEM},
+        {"role": "user", "content": "Note:\n" + note + "\n\nFacts (JSON):\n" + json.dumps(facts, ensure_ascii=False, sort_keys=True)},
+    ]

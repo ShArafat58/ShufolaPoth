@@ -6,7 +6,7 @@ import LogoBadge from "../ui/LogoBadge";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 /** Top bar for public pages. Turns into a glass bar after the user scrolls. */
-export default function Navbar() {
+export default function Navbar({ solid = false }: { solid?: boolean }) {
   const { t } = useTranslation();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -18,7 +18,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
       className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
-        scrolled ? "border-b border-white/15 bg-leaf-900/45 py-2 backdrop-blur-md" : "py-4"
+        scrolled || solid ? "border-b border-white/15 bg-leaf-900/70 py-2 backdrop-blur-md" : "py-4"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4">
@@ -27,6 +27,12 @@ export default function Navbar() {
           <span className="font-display text-2xl">{t("app.name")}</span>
         </Link>
         <div className="flex items-center gap-2">
+          <Link
+            to="/guide"
+            className="hidden min-h-[40px] items-center rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 sm:inline-flex"
+          >
+            {t("nav.guide")}
+          </Link>
           <LanguageSwitcher />
           <Link
             to="/admin/login"

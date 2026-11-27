@@ -1,5 +1,5 @@
 /** Background image for each page. Mobile images are used below 768px. */
-export type BackgroundKey = "landing" | "farmerLogin" | "farmerApp" | "officerLogin" | "officerApp" | "admin";
+export type BackgroundKey = "landing" | "farmerLogin" | "farmerApp" | "officerLogin" | "officerApp" | "admin" | "guide";
 
 type BackgroundSet = {
   desktop: string;
@@ -18,6 +18,7 @@ export const BACKGROUNDS: Record<BackgroundKey, BackgroundSet> = {
   officerLogin: { desktop: `${W}/officer-login-bg.png`, mobile: `${M}/officer-login-bg.png`, focus: "75% 60%" },
   officerApp: { desktop: `${W}/officer-app-bg.jpg`, mobile: `${M}/officer-app-bg.jpg`, focus: "50% 45%" },
   admin: { desktop: "/images/admin-bg.jpg", mobile: "/images/admin-bg.jpg", focus: "45% 50%" },
+  guide: { desktop: `${W}/guide-bg.png`, mobile: `${M}/guide-bg.png`, focus: "50% 50%" },
 };
 
 export const MOBILE_QUERY = "(max-width: 767px)";

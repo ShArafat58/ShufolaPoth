@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import type { BackgroundKey } from "../../config/backgrounds";
 import { nameOf } from "../../utils/i18nName";
@@ -23,6 +23,9 @@ export default function DashboardLayout({
   const { t, i18n } = useTranslation();
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const home = tabs[0]?.to ?? "/";
+  const current = tabs.find((tab) => tab.to === pathname);
   const place = user?.upazila ? nameOf(user.upazila, i18n.language) : "";
 
   function logout() {
@@ -46,7 +49,7 @@ export default function DashboardLayout({
                 to={tab.to}
                 end
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  `whitespace-nowrap rounded-full px-4 py-2.5 text-base font-bold transition ${
                     isActive ? "bg-white text-leaf-900 shadow" : "text-white/90 hover:bg-white/15"
                   }`
                 }
@@ -73,7 +76,24 @@ export default function DashboardLayout({
           </div>
         </div>
       </header>
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">{children}</main>
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
+        {pathname !== home && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <button
+              type="button"
+              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate(home))}
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-white/85 px-4 font-bold text-leaf-800 shadow-sm transition hover:bg-white"
+            >
+              ← {t("dash.back")}
+            </button>
+            <span className="rounded-full bg-leaf-900/50 px-3 py-2 text-white backdrop-blur-sm">
+              <Link to={home} className="underline-offset-2 hover:underline">{tabs[0]?.label}</Link>
+              {current && <> › <span className="font-semibold">{current.label}</span></>}
+            </span>
+          </div>
+        )}
+        {children}
+      </main>
     </>
   );
 }

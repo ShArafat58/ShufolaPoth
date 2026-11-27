@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 from apps.crops.models import DemandBaseline
 from apps.crops.seasons import current_season, season_year
 from apps.planning.advice import farmer_advice
+from apps.planning.advice_views import share_group_messages
 from apps.planning.engine.crowd import alternatives, upazila_crowd
 
 from .models import Farmer, Plan
@@ -26,7 +27,7 @@ class FarmerPlanCreate(APIView):
         data = serializer.validated_data
         with transaction.atomic():
             farmer = Farmer.objects.create(name=data["name"], upazila=data["upazila"], village=data["village"])
-            Plan.objects.create(
+            plan = Plan.objects.create(
                 farmer=farmer,
                 crop=data["crop"],
                 season=current_season(),
@@ -37,6 +38,7 @@ class FarmerPlanCreate(APIView):
                 previous_crop=data["previous_crop"],
                 source=Plan.Source.SELF,
             )
+            share_group_messages(farmer, plan)
         return Response({"farmer_id": str(farmer.public_id)}, status=status.HTTP_201_CREATED)
 
 
@@ -83,15 +85,16 @@ def _summary(farmer, plan) -> dict:
     advisories = [
         {
             "id": a.id,
-            "from_crop": a.from_crop.code,
-            "to_crop": a.to_crop.code,
-            "area_bigha": float(a.area_bigha),
-            "reason_bn": a.reason_bn,
-            "reason_en": a.reason_en,
+            "from_crop": a.from_crop.code if a.from_crop else None,
+            "to_crop": a.to_crop.code if a.to_crop else None,
+            "area_bigha": float(a.area_bigha) if a.area_bigha is not None else None,
+            "message_bn": a.reason_bn,
+            "message_en": a.reason_en,
+            "officer": a.sent_by.profile.full_name if a.sent_by and hasattr(a.sent_by, "profile") else "",
             "status": a.status,
             "created_at": a.created_at.isoformat(),
         }
-        for a in farmer.advisories.select_related("from_crop", "to_crop").all()
+        for a in farmer.advisories.select_related("from_crop", "to_crop", "sent_by__profile").order_by("-created_at")[:10]
     ]
     return (
         {
@@ -127,3 +130,23 @@ def _summary(farmer, plan) -> dict:
             "advisories": advisories,
         }
     )
+
+
+class AdvisoryAnswer(APIView):
+    """POST /api/farmers/<public_id>/advisories/<id>/ {status: accepted|declined}"""
+
+    throttle_classes = [AnonRateThrottle]
+
+    def post(self, request, public_id, advisory_id):
+        from django.utils import timezone
+
+        from apps.planning.models import Advisory
+
+        answer = request.data.get("status")
+        if answer not in (Advisory.Status.ACCEPTED, Advisory.Status.DECLINED):
+            return Response({"detail": "bad_status"}, status=status.HTTP_400_BAD_REQUEST)
+        advisory = get_object_or_404(Advisory, id=advisory_id, farmer__public_id=public_id)
+        advisory.status = answer
+        advisory.responded_at = timezone.now()
+        advisory.save(update_fields=["status", "responded_at"])
+        return Response({"id": advisory.id, "status": advisory.status})

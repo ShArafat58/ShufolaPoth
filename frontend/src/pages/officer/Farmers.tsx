@@ -23,6 +23,7 @@ export default function Farmers() {
   const [q, setQ] = useState("");
   const [crop, setCrop] = useState("");
   const [risk, setRisk] = useState("");
+  const [village, setVillage] = useState("");
   const [all, setAll] = useState<OfficerFarmersData | null>(null);
   const [data, setData] = useState<OfficerFarmersData | null>(null);
   const [error, setError] = useState("");
@@ -36,12 +37,12 @@ export default function Farmers() {
   useEffect(() => {
     setError("");
     const timer = window.setTimeout(() => {
-      getOfficerFarmers({ q: q.trim() || undefined, crop: crop || undefined, risk: risk || undefined })
+      getOfficerFarmers({ q: q.trim() || undefined, crop: crop || undefined, risk: risk || undefined, village: village || undefined })
         .then(setData)
         .catch((e) => setError(apiErrorMessage(e, t)));
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [q, crop, risk, reload, t]);
+  }, [q, crop, risk, village, reload, t]);
 
   const cropOptions = useMemo(() => {
     const seen = new Map<string, string>();
@@ -56,8 +57,15 @@ export default function Farmers() {
       <GlassCard className="bg-white/75">
         <h1 className="text-3xl text-leaf-900">{t("officer.farmersTitle")}</h1>
         <p className="text-slate-700">{t("officer.farmersSubtitle")}</p>
-        <div className="mt-4 grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Input label={t("officer.search")} placeholder={t("officer.searchPh")} value={q} onChange={(e) => setQ(e.target.value)} type="search" />
+          <Select
+            label={t("officer.villageFilter")}
+            placeholder={t("officer.allVillages")}
+            value={village}
+            onChange={(e) => setVillage(e.target.value)}
+            options={(all?.villages ?? []).map((v) => ({ value: v, label: v }))}
+          />
           <Select label={t("officer.cropFilter")} placeholder={t("officer.allCrops")} value={crop} onChange={(e) => setCrop(e.target.value)} options={cropOptions} />
           <Select
             label={t("officer.riskFilter")}
@@ -81,7 +89,14 @@ export default function Farmers() {
           <EmptyState icon="🔍" title={t("officer.noMatch")} description={t("officer.noMatchDesc")} />
         ) : (
           <>
-            <p className="mb-3 text-sm font-semibold text-slate-600" aria-live="polite">{t("officer.count", { n: n(data.count) })}</p>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+              <p className="text-base font-bold text-leaf-900">{t("officer.count", { n: n(data.count) })}</p>
+              {(q || crop || risk || village) && (
+                <button type="button" onClick={() => { setQ(""); setCrop(""); setRisk(""); setVillage(""); }} className="text-sm font-semibold text-leaf-700 underline underline-offset-2">
+                  {t("officer.clearFilters")}
+                </button>
+              )}
+            </div>
             {/* Desktop table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left">
@@ -100,7 +115,7 @@ export default function Farmers() {
                   {data.results.map((r) => (
                     <tr key={`${r.farmer_id}-${r.created_at}`} className="border-b border-leaf-50 last:border-0">
                       <td className="py-2.5 pr-3">
-                        <p className="font-bold text-leaf-900">{r.name}</p>
+                        <p className="font-bold text-leaf-900">{r.name}{r.is_demo && <span title={t("starter.sampleMark")} className="ml-1">🧪</span>}</p>
                         {r.village && <p className="text-sm text-slate-600">{r.village}</p>}
                       </td>
                       <td className="py-2.5 pr-3">
@@ -121,7 +136,7 @@ export default function Farmers() {
                 <li key={`${r.farmer_id}-${r.created_at}`} className="flex items-center gap-3 rounded-xl bg-white p-3">
                   <CropIcon code={r.crop} size={34} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-leaf-900">{r.name}</p>
+                    <p className="truncate font-bold text-leaf-900">{r.name}{r.is_demo && " 🧪"}</p>
                     <p className="truncate text-sm text-slate-600">
                       {n(r.area_bigha)} {t("farmerResult.bigha")} {lang === "bn" ? r.crop_name_bn : r.crop_name_en} · {t(`officer.source.${r.source}`)}
                     </p>

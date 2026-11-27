@@ -2,9 +2,11 @@ import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import DonutChart from "../../components/charts/DonutChart";
 import DashboardLayout from "../../components/layout/DashboardLayout";
 import { officerTabs } from "../../components/officer/officerTabs";
 import RiskBadge from "../../components/officer/RiskBadge";
+import StarterPanel from "../../components/officer/StarterPanel";
 import Button from "../../components/ui/Button";
 import CountUp from "../../components/ui/CountUp";
 import CropIcon from "../../components/ui/CropIcon";
@@ -13,11 +15,13 @@ import GlassCard from "../../components/ui/GlassCard";
 import Loader from "../../components/ui/Loader";
 import Reveal from "../../components/ui/Reveal";
 import { useAuth } from "../../context/AuthContext";
-import { getOfficerDashboard } from "../../services/officer";
+import { getOfficerDashboard, sampleData } from "../../services/officer";
 import type { CropCrowd, OfficerDashboardData } from "../../types";
 import { apiErrorMessage } from "../../utils/apiError";
 import { localDigits } from "../../utils/banglaDigits";
 import { nameOf } from "../../utils/i18nName";
+
+const PALETTE = ["#1F5F3B", "#D4A017", "#DC2626", "#2563EB", "#7C3AED", "#0891B2", "#EA580C", "#65A30D", "#DB2777", "#475569"];
 
 const BAR: Record<string, string> = { low: "bg-risk-low", mid: "bg-risk-mid", high: "bg-risk-high", unknown: "bg-slate-400" };
 
@@ -107,6 +111,15 @@ export default function OfficerDashboard() {
         </div>
       ) : (
         <>
+          {data.sample_count > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-gold-300 bg-gold-100/90 p-4">
+              <p className="font-semibold text-gold-700">🧪 {t("starter.sampleOn", { n: n(data.sample_count) })}</p>
+              <Button variant="secondary" className="min-h-[40px] text-sm" onClick={() => sampleData("remove").then(load)}>
+                {t("starter.sampleRemove")}
+              </Button>
+            </div>
+          )}
+          {data.totals.plans === 0 && <StarterPanel onChanged={load} />}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
               { icon: "👨‍🌾", label: t("officer.stat.farmers"), value: data.totals.farmers },
@@ -147,6 +160,9 @@ export default function OfficerDashboard() {
                     {t("officer.safeHint", { crops: data.safe.map((c) => nameOf(c, lang)).join(", ") })}
                   </p>
                 )}
+                <Link to="/officer/advice" className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-risk-high px-5 font-bold text-white shadow-sm transition hover:bg-red-700">
+                  📨 {t("officer.toBalance")}
+                </Link>
               </GlassCard>
             </Reveal>
           )}
@@ -168,6 +184,26 @@ export default function OfficerDashboard() {
 
             <Reveal delay={0.1}>
               <GlassCard className="h-full bg-white/75">
+                <h2 className="text-2xl text-leaf-900">{t("officer.shareTitle")}</h2>
+                <p className="mb-4 text-sm text-slate-600">{t("officer.shareHint")}</p>
+                {data.crops.length === 0 ? (
+                  <EmptyState title={t("officer.noPlans")} />
+                ) : (
+                  <DonutChart
+                    centerLabel={t("officer.totalBigha")}
+                    format={(v) => `${n(Math.round(v * 10) / 10)}`}
+                    slices={[...data.crops]
+                      .sort((a, b) => b.planned_bigha - a.planned_bigha)
+                      .map((c, i) => ({ key: c.crop_code, label: nameOf(c, lang), value: c.planned_bigha, color: PALETTE[i % PALETTE.length] }))}
+                  />
+                )}
+              </GlassCard>
+            </Reveal>
+          </div>
+
+          <div className="grid gap-6">
+            <Reveal delay={0.1}>
+              <GlassCard className="h-full bg-white/75">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <h2 className="text-2xl text-leaf-900">{t("officer.recentTitle")}</h2>
                   <Link to="/officer/farmers" className="text-sm font-bold text-leaf-700 underline underline-offset-2">{t("officer.seeAll")}</Link>
@@ -175,7 +211,7 @@ export default function OfficerDashboard() {
                 {data.recent.length === 0 ? (
                   <EmptyState title={t("officer.noPlans")} />
                 ) : (
-                  <ul className="flex flex-col gap-2">
+                  <ul className="grid gap-2 md:grid-cols-2">
                     {data.recent.map((r) => (
                       <li key={`${r.farmer_id}-${r.crop}`} className="flex items-center gap-3 rounded-xl bg-white/90 p-3">
                         <CropIcon code={r.crop} size={32} />
