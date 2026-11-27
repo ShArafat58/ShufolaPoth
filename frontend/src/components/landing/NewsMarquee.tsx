@@ -10,8 +10,8 @@ export default function NewsMarquee() {
   const { t } = useTranslation();
   const items = t("landing.news.items", { returnObjects: true }) as News[];
   const columns = [
-    { kind: "surplus" as const, title: t("landing.news.surplusTitle"), head: "bg-risk-high", ring: "border-risk-high/40" },
-    { kind: "shortage" as const, title: t("landing.news.shortageTitle"), head: "bg-leaf-600", ring: "border-leaf-300/50" },
+    { kind: "surplus" as const, title: t("landing.news.surplusTitle"), head: "bg-risk-high/75", ring: "border-red-300/50" },
+    { kind: "shortage" as const, title: t("landing.news.shortageTitle"), head: "bg-leaf-600/75", ring: "border-leaf-300/50" },
   ];
   return (
     <section className="px-4 py-16 text-white" aria-labelledby="news-title">
@@ -24,14 +24,14 @@ export default function NewsMarquee() {
         <div className="grid gap-6 md:grid-cols-2">
           {columns.map((col, c) => (
             <Reveal key={col.kind} delay={c * 0.15}>
-              <div className={`h-full overflow-hidden rounded-3xl border bg-white/95 text-slate-900 shadow-2xl ${col.ring}`}>
-                <h3 className={`${col.head} px-5 py-3 text-xl font-bold text-white`}>{col.title}</h3>
-                <ul className="divide-y divide-slate-100">
+              <div className={`h-full overflow-hidden rounded-3xl border bg-white/10 text-white shadow-glass backdrop-blur-[3px] ${col.ring}`}>
+                <h3 className={`${col.head} px-5 py-3 text-xl font-bold text-white backdrop-blur-[2px]`}>{col.title}</h3>
+                <ul className="divide-y divide-white/15">
                   {items.filter((i) => i.kind === col.kind).map((n) => (
                     <li key={n.text} className="flex gap-3 px-5 py-4">
                       <CropIcon code={n.crop} size={40} />
                       <div className="flex min-w-0 flex-col gap-2">
-                        <p className="font-semibold leading-snug">{n.text}</p>
+                        <p className="font-semibold leading-snug text-white drop-shadow">{n.text}</p>
                         <SourceLink href={n.url} source={n.source} />
                       </div>
                     </li>

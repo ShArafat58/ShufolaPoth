@@ -85,7 +85,7 @@ export default function SolutionScroll() {
         <div ref={ref} className="hidden gap-12 md:grid md:grid-cols-2">
           <div className="flex flex-col">
             {steps.map((step, i) => (
-              <div key={step.title} className={`flex items-center ${i === steps.length - 1 ? "min-h-[48vh]" : "min-h-[62vh]"}`}>
+              <div key={step.title} className={`flex items-center ${i === steps.length - 1 ? "min-h-screen" : "min-h-[62vh]"}`}>
                 <div
                   className={`rounded-2xl border p-6 backdrop-blur-md transition-all duration-500 ${
                     active === i ? "border-gold-300 bg-white/20 shadow-glass" : "border-white/15 bg-white/5 opacity-60"
