@@ -10,3 +10,7 @@
 - ChatGPT (images, logo)
 - Claude (planning, code)
 - Antigravity (project scaffolding)
+
+## Crop icons
+- Microsoft Fluent Emoji (3D) — https://github.com/microsoft/fluentui-emoji — MIT licence.
+  Used in `frontend/public/icons/crops/`. Pumpkin icon edited (face removed). Resized to 128px.

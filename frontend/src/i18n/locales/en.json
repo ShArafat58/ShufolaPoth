@@ -125,5 +125,111 @@
   "placeholder": {
     "title": "This section is being built",
     "back": "Back to home"
+  },
+  "season": {
+    "rabi": "Rabi season",
+    "kharif1": "Kharif-1 season",
+    "kharif2": "Kharif-2 season"
+  },
+  "risk": {
+    "low": "Low risk",
+    "mid": "Be careful",
+    "high": "High risk",
+    "unknown": "Not enough data yet"
+  },
+  "errors": {
+    "network": "Cannot reach the server. Check your internet and try again.",
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Not found."
+  },
+  "location": {
+    "division": "Division",
+    "district": "District",
+    "upazila": "Upazila",
+    "pickDivision": "Choose division",
+    "pickDistrict": "Choose district",
+    "pickUpazila": "Choose upazila",
+    "firstDivision": "Choose a division first",
+    "firstDistrict": "Choose a district first",
+    "loading": "Loading…"
+  },
+  "farmerForm": {
+    "title": "Your crop plan",
+    "subtitle": "3 short steps. No login or phone number needed.",
+    "stepOf": "Step {{n}} of 3",
+    "steps": [
+      "About you",
+      "Crop and land",
+      "Land details"
+    ],
+    "name": "Your name",
+    "namePh": "e.g. Rahim Mia",
+    "village": "Village (optional)",
+    "villagePh": "e.g. Purbapara",
+    "cropQ": "What do you want to plant this time?",
+    "seasonNow": "Now: {{season}}",
+    "area": "How many bigha?",
+    "areaHint": "1 bigha = 33 decimals",
+    "less": "Less",
+    "more": "More",
+    "optional": "This step is optional, but it makes the advice more accurate.",
+    "landQ": "What is the land like?",
+    "land": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "landHint": {
+      "high": "No water in monsoon",
+      "medium": "Some water",
+      "low": "Water stays in monsoon"
+    },
+    "irrigationQ": "Do you have irrigation?",
+    "yes": "Yes",
+    "no": "No",
+    "prevQ": "What was on this land last year?",
+    "prevPh": "Choose (optional)",
+    "next": "Next",
+    "back": "Back",
+    "submit": "See result",
+    "submitting": "Calculating…",
+    "need": {
+      "name": "Enter your name (at least 2 letters)",
+      "upazila": "Choose your upazila",
+      "crop": "Choose a crop",
+      "area": "Enter 0.1 to 1000 bigha"
+    },
+    "saved": "Your earlier plan is saved on this phone.",
+    "seeSaved": "See earlier result",
+    "requiredNote": "Fields marked are required"
+  },
+  "farmerResult": {
+    "greeting": "{{name}}, your result",
+    "yourPlan": "Your plan",
+    "planLine": "{{area}} bigha {{crop}} · {{season}}",
+    "meterTitle": "Crowd meter",
+    "basis": {
+      "demand": "This season your upazila is planting {{crop}} at {{pct}}% of demand",
+      "share": "{{pct}}% of all planned land in your upazila is {{crop}}",
+      "none": "Not enough farmers from your upazila have shared plans yet. The meter gets better as more join."
+    },
+    "farmersCount": "{{n}} farmers are planting {{crop}} on {{bigha}} bigha in total",
+    "altTitle": "Lower-risk crops for your land",
+    "altRoom": "About {{n}} bigha of room left",
+    "altNone": "No lower-risk option found for your land right now.",
+    "areaTitle": "What your upazila is planting this season",
+    "bigha": "bigha",
+    "advTitle": "Advice from the agriculture officer",
+    "advEmpty": "No advice yet",
+    "advEmptyDesc": "When your area's agriculture officer sends advice, it will show here.",
+    "newPlan": "New plan",
+    "home": "Home",
+    "demoNote": "Demand figures in demo areas are examples."
+  },
+  "riskShort": {
+    "low": "Low risk",
+    "mid": "Careful",
+    "high": "High risk",
+    "unknown": "Little data"
   }
 }

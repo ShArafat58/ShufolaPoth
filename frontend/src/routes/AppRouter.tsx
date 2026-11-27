@@ -1,4 +1,6 @@
 import { Route, Routes } from "react-router-dom";
+import FarmerForm from "../pages/farmer/FarmerForm";
+import FarmerResult from "../pages/farmer/FarmerResult";
 import Landing from "../pages/public/Landing";
 import NotFound from "../pages/public/NotFound";
 import Placeholder from "../pages/public/Placeholder";
@@ -9,7 +11,8 @@ export default function AppRouter() {
     <Routes>
       <Route path="/" element={<Landing />} />
       {/* Built in later steps */}
-      <Route path="/farmer" element={<Placeholder image="farmerLogin" />} />
+      <Route path="/farmer" element={<FarmerForm />} />
+      <Route path="/farmer/result" element={<FarmerResult />} />
       <Route path="/officer" element={<Placeholder image="officerLogin" />} />
       <Route path="/admin/login" element={<Placeholder image="admin" />} />
       <Route path="/time-machine" element={<Placeholder image="landing" />} />

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { localDigits } from "../../utils/banglaDigits";
+import CropIcon from "../ui/CropIcon";
 
 /** Small animated "app screen" for each solution step (illustration, not live data). */
 export default function PhoneScreen({ step }: { step: number }) {
@@ -65,7 +66,7 @@ export default function PhoneScreen({ step }: { step: number }) {
             />
             <circle cx="100" cy="100" r="8" fill="#0F2E1D" />
           </svg>
-          <p className="text-lg font-bold">🥔 {t("landing.phone.potato")}</p>
+          <p className="flex items-center gap-2 text-lg font-bold"><CropIcon code="potato" size={30} /> {t("landing.phone.potato")}</p>
           <p className="text-3xl font-bold text-risk-high">{n(143)}%</p>
           <p className="text-sm text-slate-500">{t("landing.phone.ofDemand")} · {t("landing.phone.risk")}</p>
         </div>
@@ -77,12 +78,12 @@ export default function PhoneScreen({ step }: { step: number }) {
             ⚠ {t("landing.phone.shift")}
           </p>
           {[
-            { label: `🥔 ${t("landing.phone.potato")}`, from: 100, to: 70, color: "bg-risk-high" },
-            { label: `🌽 ${t("landing.phone.toMaize")}`, from: 20, to: 45, color: "bg-leaf-500" },
-            { label: `🎃 ${t("landing.phone.toPumpkin")}`, from: 10, to: 30, color: "bg-gold-500" },
+            { code: "potato", label: t("landing.phone.potato"), from: 100, to: 70, color: "bg-risk-high" },
+            { code: "maize", label: t("landing.phone.toMaize"), from: 20, to: 45, color: "bg-leaf-500" },
+            { code: "sweet_pumpkin", label: t("landing.phone.toPumpkin"), from: 10, to: 30, color: "bg-gold-500" },
           ].map((bar) => (
             <div key={bar.label} className="flex flex-col gap-1">
-              <span className="text-sm font-semibold">{bar.label}</span>
+              <span className="flex items-center gap-2 text-sm font-semibold"><CropIcon code={bar.code} size={22} /> {bar.label}</span>
               <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
                 <motion.div
                   className={`h-full rounded-full ${bar.color}`}
