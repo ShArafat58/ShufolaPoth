@@ -1,12 +1,18 @@
 import { Route, Routes } from "react-router-dom";
 import Landing from "../pages/public/Landing";
 import NotFound from "../pages/public/NotFound";
+import Placeholder from "../pages/public/Placeholder";
 import UiPreview from "../pages/public/UiPreview";
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      {/* Built in later steps */}
+      <Route path="/farmer" element={<Placeholder image="farmerLogin" />} />
+      <Route path="/officer" element={<Placeholder image="officerLogin" />} />
+      <Route path="/admin/login" element={<Placeholder image="admin" />} />
+      <Route path="/time-machine" element={<Placeholder image="landing" />} />
       {import.meta.env.DEV && <Route path="/ui-preview" element={<UiPreview />} />}
       <Route path="*" element={<NotFound />} />
     </Routes>

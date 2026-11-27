@@ -1,6 +1,12 @@
 {
-  "app": { "name": "ShufolaPoth", "tagline": "Know before you sow" },
-  "lang": { "switch": "বাংলা", "label": "Change language" },
+  "app": {
+    "name": "ShufolaPoth",
+    "tagline": "Know before you sow"
+  },
+  "lang": {
+    "switch": "বাংলা",
+    "label": "Change language"
+  },
   "status": {
     "loading": "Connecting to server…",
     "ok": "Server is running ✓",
@@ -10,6 +16,114 @@
     "stage1": "🌱 ShufolaPoth is starting… please wait a few seconds",
     "stage2": "First load takes a little longer, almost there…"
   },
-  "common": { "loading": "Loading…", "retry": "Try again", "empty": "No data yet" },
-  "notFound": { "title": "Page not found", "back": "Back to home" }
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "empty": "No data yet"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "nav": {
+    "admin": "Admin",
+    "home": "Home",
+    "skip": "Skip to main content"
+  },
+  "landing": {
+    "eyebrow": "AI crop planning for Bangladeshi farmers",
+    "headline": "Know before you sow",
+    "sub": "See what your area is planting before you sow. Pick a profitable path before the same-crop rush pulls prices down.",
+    "who": "Who are you?",
+    "farmer": {
+      "title": "I am a farmer",
+      "desc": "No login. See your crop risk and advice"
+    },
+    "officer": {
+      "title": "I am an agriculture officer",
+      "desc": "Field survey, crowd meter and balance plan"
+    },
+    "scroll": "Scroll down",
+    "problem": {
+      "kicker": "The problem",
+      "title": "The same story every year",
+      "lead": "Whatever paid well last year, everyone plants this year. Too much harvest, low prices, and the farmer takes the loss.",
+      "potato": {
+        "label": "Potato production (tonnes)",
+        "vs": "National demand is about 9 million tonnes",
+        "source": "The Daily Star"
+      },
+      "onion": {
+        "label": "Onion selling price (Tk/kg)",
+        "vs": "But it costs Tk 38–40 to grow",
+        "source": "The Business Standard"
+      },
+      "tomato": {
+        "label": "Farm-gate tomato price (Tk/kg)",
+        "vs": "Sold in markets for Tk 30",
+        "source": "FreshPlaza"
+      }
+    },
+    "cycle": {
+      "title": "The cycle we must break",
+      "steps": [
+        "High price last year",
+        "Everyone plants the same crop",
+        "More harvest than demand",
+        "Prices crash",
+        "Farmers lose, shortage next year"
+      ]
+    },
+    "solution": {
+      "kicker": "The solution",
+      "title": "How ShufolaPoth works",
+      "steps": [
+        {
+          "title": "Voice field survey",
+          "desc": "The officer speaks in the field and AI writes down each farmer's plan."
+        },
+        {
+          "title": "Crowd meter",
+          "desc": "Shows red, yellow or green before sowing: which crops are planned beyond local demand."
+        },
+        {
+          "title": "Balance plan",
+          "desc": "Calculates how many bigha to move from one crop to another, with clear reasons."
+        },
+        {
+          "title": "Time machine",
+          "desc": "Replays the 2024-25 potato crash: how much loss early warning could have prevented."
+        }
+      ]
+    },
+    "phone": {
+      "listening": "Listening…",
+      "said": "Rahim Mia, two bigha potato",
+      "saved": "Entry created",
+      "upazila": "Shibganj, Bogura",
+      "potato": "Potato",
+      "risk": "High risk",
+      "ofDemand": "of demand",
+      "shift": "Reduce potato by 80 bigha",
+      "toMaize": "Maize",
+      "toPumpkin": "Sweet pumpkin",
+      "bigha": "bigha",
+      "warn": "Warning would go here",
+      "price": "Potato price"
+    },
+    "cta": {
+      "title": "Let farming take the profitable path",
+      "sub": "Choose your role, or see what could have happened last year.",
+      "time": "Open the Time Machine"
+    },
+    "footer": {
+      "made": "Built for TechArenaX Vibe Coding Challenge — Season 01",
+      "sources": "Sources",
+      "demo": "Demo farmers and demand figures are examples, not real survey data."
+    }
+  },
+  "placeholder": {
+    "title": "This section is being built",
+    "back": "Back to home"
+  }
 }
