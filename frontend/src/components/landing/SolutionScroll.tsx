@@ -35,26 +35,23 @@ function ScrollCue({ active, total }: { active: number; total: number }) {
           />
         ))}
       </div>
-      <AnimatePresence>
-        {!last && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="flex flex-col items-center gap-1 rounded-full bg-black/25 px-5 py-2 text-lg font-bold text-white drop-shadow backdrop-blur-sm"
-          >
-            <span>{t("landing.solution.scrollHint")}</span>
-            <motion.span
-              aria-hidden="true"
-              className="text-3xl leading-none text-gold-300"
-              animate={reduce ? undefined : { y: [0, 8, 0] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-            >
-              ↓
-            </motion.span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always takes its space (only fades), so the phone never jumps when the hint hides on the last step. */}
+      <motion.div
+        aria-hidden={last}
+        animate={{ opacity: last ? 0 : 1 }}
+        transition={{ duration: 0.3 }}
+        className="flex flex-col items-center gap-1 rounded-full bg-black/25 px-5 py-2 text-lg font-bold text-white drop-shadow backdrop-blur-sm"
+      >
+        <span>{t("landing.solution.scrollHint")}</span>
+        <motion.span
+          aria-hidden="true"
+          className="text-3xl leading-none text-gold-300"
+          animate={reduce || last ? undefined : { y: [0, 8, 0] }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          ↓
+        </motion.span>
+      </motion.div>
     </div>
   );
 }

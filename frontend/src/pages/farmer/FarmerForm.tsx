@@ -91,6 +91,8 @@ export default function FarmerForm() {
     if (to > step && !validate(step)) return;
     setDirection(to > step ? 1 : -1);
     setStep(to);
+    // Each step starts at the top (matters on phones, where the form is taller than the screen).
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function submit() {
