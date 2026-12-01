@@ -933,7 +933,60 @@
     "exampleTitle": "An example (demo numbers)",
     "example": "In Shibganj, potato is planted at about 143% of demand. The app finds that moving about 6.9 bigha to maize brings potato near demand, and maize still has room. The officer can send this advice to the 14 potato farmers in one click.",
     "ctaTitle": "Try it yourself",
-    "ctaLead": "No password needed. The demo buttons open everything."
+    "ctaLead": "No password needed. The demo buttons open everything.",
+    "diagram": {
+      "caption": "The whole path in one picture: who does what, and where the data goes.",
+      "inputs": "Data comes in three ways",
+      "loop": "When a plan changes, the crowd meter is calculated again",
+      "lanes": {
+        "farmer": "Farmer",
+        "app": "The app",
+        "officer": "Officer",
+        "admin": "Admin"
+      },
+      "nodes": {
+        "plan": {
+          "t": "Sends a plan",
+          "s": "e.g. “2 bigha potato”"
+        },
+        "survey": {
+          "t": "Field survey",
+          "s": "Farmer data by form or voice"
+        },
+        "demand": {
+          "t": "Enters demand",
+          "s": "National data, with sources"
+        },
+        "sum": {
+          "t": "Adds all plans",
+          "s": "Compares with upazila demand"
+        },
+        "meter": {
+          "t": "Crowd meter",
+          "s": "Safer crops + AI advice"
+        },
+        "result": {
+          "t": "Sees the result",
+          "s": "Red / yellow / green"
+        },
+        "alert": {
+          "t": "Red alert",
+          "s": "Checks the balance plan"
+        },
+        "send": {
+          "t": "Sends advice",
+          "s": "AI draft, officer checks it"
+        },
+        "follow": {
+          "t": "Gets advice",
+          "s": "Taps “I will follow”, changes plan"
+        },
+        "map": {
+          "t": "National map",
+          "s": "Watches crowding fall"
+        }
+      }
+    }
   },
   "tm": {
     "kicker": "Time machine",

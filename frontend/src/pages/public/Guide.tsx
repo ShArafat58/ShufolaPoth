@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import FlowDiagram from "../../components/guide/FlowDiagram";
 import Footer from "../../components/layout/Footer";
 import Navbar from "../../components/layout/Navbar";
 import ResponsiveBackground from "../../components/layout/ResponsiveBackground";
@@ -210,6 +211,7 @@ export default function Guide() {
               </Reveal>
             ))}
           </ol>
+          <FlowDiagram />
         </Section>
 
         {/* AI */}
