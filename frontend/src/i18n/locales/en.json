@@ -46,6 +46,58 @@
       "desc": "Field survey, crowd meter and balance plan"
     },
     "scroll": "Scroll down",
+    "gallery": {
+      "kicker": "People of the field",
+      "title": "Who ShufolaPoth is for",
+      "sub": "The people who grow our food — so they can make the right call before they sow.",
+      "items": [
+        {
+          "title": "Pulling seedlings",
+          "subtitle": "Getting ready",
+          "alt": "Farmer pulling rice seedlings in a flooded paddy field"
+        },
+        {
+          "title": "Carrying seedlings",
+          "subtitle": "Planting season",
+          "alt": "Farmer walking across the field carrying rice seedlings in both hands"
+        },
+        {
+          "title": "Planting together",
+          "subtitle": "Planting season",
+          "alt": "A group of farmers planting rice seedlings together"
+        },
+        {
+          "title": "Spreading fertiliser",
+          "subtitle": "Crop care",
+          "alt": "Farmer spreading fertiliser by hand in rows of paddy"
+        },
+        {
+          "title": "A smile in the field",
+          "subtitle": "Planting season",
+          "alt": "A young farmer smiling while holding seedlings"
+        },
+        {
+          "title": "Flooded paddy",
+          "subtitle": "Planting season",
+          "alt": "Women planting seedlings in a flooded rice field"
+        },
+        {
+          "title": "End of the day",
+          "subtitle": "Evening field",
+          "alt": "Farmers planting seedlings in the sunset light"
+        },
+        {
+          "title": "Harvest",
+          "subtitle": "Bringing it home",
+          "alt": "Women harvesting ripe paddy in the field"
+        },
+        {
+          "title": "Ploughing",
+          "subtitle": "Preparing the land",
+          "alt": "Farmer ploughing the field with two oxen"
+        }
+      ]
+    },
     "problem": {
       "kicker": "The problem",
       "title": "The same story every year",

@@ -1,4 +1,5 @@
 import CycleLoop from "../../components/landing/CycleLoop";
+import FarmerGallery from "../../components/landing/FarmerGallery";
 import FinalCta from "../../components/landing/FinalCta";
 import Hero from "../../components/landing/Hero";
 import NewsMarquee from "../../components/landing/NewsMarquee";
@@ -18,6 +19,7 @@ export default function Landing() {
       <Navbar />
       <main>
         <Hero />
+        <FarmerGallery />
         <ProblemStats />
         <NewsMarquee />
         <CycleLoop />
