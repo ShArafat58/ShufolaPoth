@@ -604,7 +604,8 @@
       "demandBtn": "Enter demand",
       "idle": "{{n}} officers have not surveyed or advised yet",
       "idleDesc": "Contact them and help them start.",
-      "idleBtn": "See officers"
+      "idleBtn": "See officers",
+      "hotBtn": "See on the map"
     },
     "mapTitle": "Country map",
     "mapHint": "Each circle is a district. Bigger = more farmers. Red = a crowded crop in one of its upazilas. Tap a circle for details.",
@@ -658,7 +659,35 @@
     "demandSave": "Save demand",
     "demandSaved": "✅ Saved demand for {{n}} crops. The meter now uses these numbers.",
     "badge": "Admin",
-    "seasonLine": "{{season}}, {{year}} — the whole country this season"
+    "seasonLine": "{{season}}, {{year}} — the whole country this season",
+    "navLabel": "Admin menu",
+    "role": "Admin",
+    "demoNote": "Demo account: you can look, but nothing can be deleted",
+    "nav": {
+      "summary": {
+        "label": "Summary",
+        "hint": "Key national numbers, today's to-do list and daily progress."
+      },
+      "map": {
+        "label": "Map",
+        "hint": "Farmers by district, where crops are crowding, and the picture by division."
+      },
+      "crops": {
+        "label": "Crops",
+        "hint": "Land per crop across the country, share of land, and where the data came from."
+      },
+      "officers": {
+        "label": "Officers",
+        "hint": "Who works where, how many farmers, surveys and advice."
+      },
+      "demand": {
+        "label": "Demand",
+        "hint": "Enter real upazila demand so the crowd meter uses local numbers."
+      }
+    },
+    "sourceTitle": "Where the data came from",
+    "sourceHint": "Farmer self-entry, officer form or voice survey: how many plans came each way.",
+    "sourcePct": "{{pct}}% of all"
   },
   "adminLogin": {
     "title": "Admin",

@@ -8,7 +8,9 @@ import NotFound from "../pages/public/NotFound";
 import Farmers from "../pages/officer/Farmers";
 import OfficerAuth from "../pages/officer/OfficerAuth";
 import OfficerDashboard from "../pages/officer/OfficerDashboard";
+import AdminCrops from "../pages/admin/AdminCrops";
 import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminMap from "../pages/admin/AdminMap";
 import AdminLogin from "../pages/admin/AdminLogin";
 import Demand from "../pages/admin/Demand";
 import Officers from "../pages/admin/Officers";
@@ -32,6 +34,8 @@ export default function AppRouter() {
       <Route path="/officer/farmers" element={<ProtectedRoute role="officer"><Farmers /></ProtectedRoute>} />
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin/map" element={<ProtectedRoute role="admin"><AdminMap /></ProtectedRoute>} />
+      <Route path="/admin/crops" element={<ProtectedRoute role="admin"><AdminCrops /></ProtectedRoute>} />
       <Route path="/admin/officers" element={<ProtectedRoute role="admin"><Officers /></ProtectedRoute>} />
       <Route path="/admin/demand" element={<ProtectedRoute role="admin"><Demand /></ProtectedRoute>} />
       <Route path="/time-machine" element={<TimeMachine />} />

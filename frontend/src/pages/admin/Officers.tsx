@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { adminTabs } from "../../components/admin/adminTabs";
-import DashboardLayout from "../../components/layout/DashboardLayout";
+import { motion, useReducedMotion } from "motion/react";
+import AdminShell from "../../components/admin/AdminShell";
 import Button from "../../components/ui/Button";
 import EmptyState from "../../components/ui/EmptyState";
 import GlassCard from "../../components/ui/GlassCard";
@@ -15,6 +15,7 @@ import { localDigits } from "../../utils/banglaDigits";
 export default function Officers() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
+  const reduce = useReducedMotion();
   const n = (v: number | string) => localDigits(v, lang);
   const [rows, setRows] = useState<AdminOfficer[] | null>(null);
   const [error, setError] = useState("");
@@ -31,12 +32,8 @@ export default function Officers() {
   const STATUS_CLASS = { active: "bg-leaf-50 text-leaf-800", watching: "bg-gold-100 text-gold-700", idle: "bg-slate-100 text-slate-600" };
 
   return (
-    <DashboardLayout tabs={adminTabs(t)} image="admin">
-      <GlassCard className="bg-white/75">
-        <h1 className="text-3xl text-leaf-900">👨‍💼 {t("admin.officersTitle")}</h1>
-        <p className="text-slate-700">{t("admin.officersHint")}</p>
-      </GlassCard>
-      <GlassCard className="bg-white/80">
+    <AdminShell>
+      <GlassCard className="bg-white/85">
         {error ? (
           <div className="text-center">
             <p role="alert" className="mb-4 text-risk-high">{error}</p>
@@ -48,8 +45,15 @@ export default function Officers() {
           <EmptyState title={t("admin.noOfficers")} />
         ) : (
           <ul className="grid gap-3 md:grid-cols-2">
-            {rows.map((r) => (
-              <li key={r.username} className="rounded-2xl bg-white p-4">
+            {rows.map((r, i) => (
+              <motion.li
+                key={r.username}
+                className="rounded-2xl bg-white p-4 shadow-sm"
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(i, 10) * 0.05 }}
+                whileHover={reduce ? undefined : { y: -3 }}
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate text-lg font-bold text-leaf-900">{r.full_name}{r.is_demo && " 🧪"}</p>
@@ -70,11 +74,11 @@ export default function Officers() {
                   ))}
                 </dl>
                 <p className="mt-2 text-xs text-slate-500">{t("admin.lastActive", { date: dateOf(r.last_active) })}</p>
-              </li>
+              </motion.li>
             ))}
           </ul>
         )}
       </GlassCard>
-    </DashboardLayout>
+    </AdminShell>
   );
 }

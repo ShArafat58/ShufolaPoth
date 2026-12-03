@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { adminTabs } from "../../components/admin/adminTabs";
+import AdminShell from "../../components/admin/AdminShell";
 import LocationSelect, { EMPTY_LOCATION, type Location } from "../../components/forms/LocationSelect";
-import DashboardLayout from "../../components/layout/DashboardLayout";
 import RiskBadge from "../../components/officer/RiskBadge";
 import Button from "../../components/ui/Button";
 import CropIcon from "../../components/ui/CropIcon";
 import GlassCard from "../../components/ui/GlassCard";
 import Input from "../../components/ui/Input";
 import Loader from "../../components/ui/Loader";
+import { clearAdminOverview } from "../../hooks/useAdminOverview";
 import { getDemand, saveDemand } from "../../services/admin";
 import type { DemandItem } from "../../types";
 import { apiErrorMessage } from "../../utils/apiError";
@@ -55,6 +55,7 @@ export default function Demand() {
         items.map((i) => ({ crop_code: i.crop_code, demand_tonnes: values[i.crop_code] ? Number(values[i.crop_code]) : null })),
         source
       );
+      clearAdminOverview();
       setNotice({ ok: true, text: t("admin.demandSaved", { n: n(saved) }) });
       load(location.upazilaId);
     } catch (e) {
@@ -65,11 +66,10 @@ export default function Demand() {
   }
 
   return (
-    <DashboardLayout tabs={adminTabs(t)} image="admin">
-      <GlassCard className="bg-white/75">
-        <h1 className="text-3xl text-leaf-900">📏 {t("admin.demandTitle")}</h1>
-        <p className="text-slate-700">{t("admin.demandHint")}</p>
-        <div className="mt-4"><LocationSelect value={location} onChange={setLocation} /></div>
+    <AdminShell>
+      <GlassCard className="bg-white/85">
+        <p className="mb-3 text-slate-700">{t("admin.demandHint")}</p>
+        <LocationSelect value={location} onChange={setLocation} />
       </GlassCard>
 
       {busy === "load" ? (
@@ -112,6 +112,6 @@ export default function Demand() {
       ) : (
         notice && <p role="alert" className="rounded-xl bg-white/90 p-3 text-risk-high">{notice.text}</p>
       )}
-    </DashboardLayout>
+    </AdminShell>
   );
 }
