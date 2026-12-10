@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BACKGROUNDS, MOBILE_QUERY, type BackgroundKey } from "../../config/backgrounds";
 
 type ResponsiveBackgroundProps = {
@@ -20,11 +20,23 @@ function Photo({ image }: { image: BackgroundKey }) {
         src={set.desktop}
         alt=""
         onLoad={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+        className={`h-full w-full object-cover transition-opacity duration-700 ${loaded ? "opacity-100" : "opacity-0"}`}
         style={{ objectPosition: set.focus }}
       />
     </picture>
   );
+}
+
+let prefetched = false;
+/** After the first page is ready, quietly download the other page photos so they open without delay. */
+function prefetchAll() {
+  if (prefetched || typeof window === "undefined") return;
+  prefetched = true;
+  const mobile = window.matchMedia(MOBILE_QUERY).matches;
+  const run = () => Object.values(BACKGROUNDS).forEach((s) => { const img = new Image(); img.src = mobile ? s.mobile : s.desktop; });
+  const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(run);
+  else setTimeout(run, 1500);
 }
 
 /**
@@ -32,6 +44,10 @@ function Photo({ image }: { image: BackgroundKey }) {
  * Uses a fixed layer (works on iPhone, unlike background-attachment: fixed).
  */
 export default function ResponsiveBackground({ image, overlay = "dark" }: ResponsiveBackgroundProps) {
+  useEffect(() => {
+    const t = setTimeout(prefetchAll, 1200);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div aria-hidden="true" className="fixed inset-0 -z-10 bg-leaf-900">
       {/* key = new <img> for each photo, so the old photo is never moved to the new focus point */}
